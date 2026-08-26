@@ -92,6 +92,11 @@ export function useHold(options: UseHoldOptions): UseHoldResult {
   // Stop any in-flight timer/rAF if the component unmounts mid-hold.
   useEffect(() => () => clearTimers(), [clearTimers])
 
+  // Cancel any in-flight hold if the button becomes disabled mid-hold.
+  useEffect(() => {
+    if (options.disabled) cancel()
+  }, [options.disabled, cancel])
+
   const onPointerDown = useCallback(
     (event: React.PointerEvent) => {
       // Ignore right/middle mouse clicks — a destructive action shouldn't be
