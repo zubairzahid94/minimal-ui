@@ -12,8 +12,10 @@ export function Playground() {
   const [variant, setVariant] = useState<Variant>('fill')
   const [duration, setDuration] = useState<Duration>(1500)
 
+  const childrenText = variant === 'ring' ? '⏻' : 'Hold to delete'
+
   const code = `<HoldButton${variant === 'ring' ? ' variant="ring"' : ''} duration={${duration}}>
-  Hold to delete
+  ${childrenText}
 </HoldButton>`
 
   return (
@@ -22,12 +24,13 @@ export function Playground() {
 
       <div className="play-row">
         <span className="key">variant</span>
-        <div className="toggle">
+        <div className="toggle" role="group" aria-label="variant">
           {VARIANTS.map((v) => (
             <button
               key={v}
               type="button"
               className={v === variant ? 'active' : ''}
+              aria-pressed={v === variant}
               onClick={() => setVariant(v)}
             >
               {v}
@@ -38,12 +41,13 @@ export function Playground() {
 
       <div className="play-row">
         <span className="key">duration</span>
-        <div className="toggle">
+        <div className="toggle" role="group" aria-label="duration">
           {DURATIONS.map((d) => (
             <button
               key={d}
               type="button"
               className={d === duration ? 'active' : ''}
+              aria-pressed={d === duration}
               onClick={() => setDuration(d)}
             >
               {d}
@@ -60,12 +64,12 @@ export function Playground() {
           key={`${variant}-${duration}`}
           className={variant === 'ring' ? 'ring-btn' : 'hold-btn'}
           variant={variant}
-          color={variant === 'ring' ? 'var(--accent-lifted)' : 'var(--accent)'}
+          color="var(--accent-lifted)"
           duration={duration}
           onConfirm={() => {}}
-          aria-label={variant === 'ring' ? 'Hold to delete' : undefined}
+          aria-label={variant === 'ring' ? 'Hold to power off' : undefined}
         >
-          {variant === 'ring' ? '⏻' : 'Hold to delete'}
+          {childrenText}
         </HoldButton>
       </div>
 
@@ -74,7 +78,7 @@ export function Playground() {
         <span className="tag">HoldButton</span>
         {variant === 'ring' ? ' variant="ring"' : ''}
         {` duration={${duration}}>`}
-        {'\n  Hold to delete\n'}
+        {`\n  ${childrenText}\n`}
         {'</'}
         <span className="tag">HoldButton</span>
         {'>'}
