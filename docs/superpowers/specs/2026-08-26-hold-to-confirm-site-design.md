@@ -53,7 +53,7 @@ Rationale for the two-tone accent: `#225763` (the user-specified hex) is dark en
 - Height: 36px for buttons shown as standalone demos/playground preview; 32px for buttons embedded in compact contexts (the in-context row example)
 - Label: 13px, weight 500
 - Fill/progress overlay: `border-radius: inherit` (always matches the pill). Opacity is fixed by the package itself at `0.25` (not controllable from the site) — at that opacity `color="var(--accent-lifted)"` is what actually reads as a fill on the button's `--surface` background; the darker `--accent` was the original assumption but composites too faintly to be legible at demo-button sizes.
-- Ring variant: same base pill for the button itself; the progress ring stroke uses `--accent-lifted` for visibility at 2-3px stroke width (unaffected by the fill-opacity issue above, since the ring's conic-gradient renders at full opacity)
+- Ring variant: same base pill for the button itself; the progress ring stroke uses `--accent-lifted` for visibility at 2-3px stroke width (unaffected by the fill-opacity issue above, since the ring's conic-gradient renders at full opacity). Deliberately 52×52px, not the 36px text-button height — bigger than the AA-minimum touch target on purpose, since it's the only hit area for an icon-only control. Its icon content should be a real SVG (`currentColor`, ~20-22px), not a Unicode glyph — glyph font metrics vary enough across fonts/platforms to sit visibly off-center inside a circular button even when the button itself is correctly flex-centered.
 
 ### Cards / rows (library-wide shape)
 
@@ -63,10 +63,11 @@ Rationale for the two-tone accent: `#225763` (the user-specified hex) is dark en
 
 ### Layout rhythm (library-wide)
 
-- Single column, `max-width: 560px`, centered
+- Single column, `max-width: 680px` (raised from an initial `560px`, which read as cramped once real content — code blocks especially — was in place), centered
 - Outer padding: 56px top, 24px sides, 64px bottom
 - Major section gaps: 56-72px (hero-to-demo, demo-to-content); 44px between Install/Usage/Playground sections
 - No page-wide nav sidebar, no multi-column grid of examples — everything reads top-to-bottom in one pass
+- Scrollbars (page and any horizontally-overflowing element, e.g. code blocks) are themed to match — thin, translucent-white thumb on a transparent track, `--accent-lifted` on hover — rather than left at the OS/browser default, via `scrollbar-color`/`scrollbar-width` plus `::-webkit-scrollbar*`
 
 ## Page structure (hold-to-confirm-specific content, library-wide section order)
 
