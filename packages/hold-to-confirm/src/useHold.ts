@@ -18,6 +18,7 @@ export interface UseHoldHandlers {
   onKeyDown: (event: React.KeyboardEvent) => void
   onKeyUp: (event: React.KeyboardEvent) => void
   onContextMenu: (event: React.MouseEvent) => void
+  onBlur: (event: React.FocusEvent) => void
 }
 
 export interface UseHoldResult {
@@ -132,6 +133,11 @@ export function useHold(options: UseHoldOptions): UseHoldResult {
     event.preventDefault()
   }, [])
 
+  // Focus leaving the button (Alt-Tab, a toast/modal stealing focus,
+  // clicking elsewhere) must cancel a keyboard hold — otherwise the
+  // in-flight timeout fires onConfirm with nobody holding anything.
+  const onBlur = useCallback(() => cancel(), [cancel])
+
   return {
     holding,
     confirmed,
@@ -143,6 +149,7 @@ export function useHold(options: UseHoldOptions): UseHoldResult {
       onKeyDown,
       onKeyUp,
       onContextMenu,
+      onBlur,
     },
   }
 }

@@ -12,7 +12,18 @@ import { useHold } from './useHold'
 export type HoldVariant = 'fill' | 'ring'
 
 export interface HoldButtonProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onProgress' | 'children'> {
+  extends Omit<
+    ButtonHTMLAttributes<HTMLButtonElement>,
+    | 'onProgress'
+    | 'children'
+    | 'onPointerDown'
+    | 'onPointerUp'
+    | 'onPointerLeave'
+    | 'onPointerCancel'
+    | 'onKeyDown'
+    | 'onKeyUp'
+    | 'onContextMenu'
+  > {
   onConfirm: () => void
   duration?: number
   variant?: HoldVariant
@@ -102,9 +113,11 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
   }
 
   const childText = textFromChildren(children)
+  // Native <button> gets its accessible name from visible text automatically; only inject a fallback when there's no text at all (icon-only buttons) and the consumer hasn't supplied their own aria-label.
   const fallbackLabel = ariaLabel ?? (childText ? undefined : 'Hold to confirm')
 
   const active = holding || confirmed
+  // Reduced motion: the transition always finishes in a fixed 150ms, so it reads as a quick fade cue instead of a progressive fill tracking the real hold duration. The actual hold timing (safety-relevant) never changes — only the visual feedback does.
   const transitionMs = reducedMotion ? 150 : duration
 
   const overlayStyle: CSSProperties =
@@ -139,6 +152,7 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
 
   return (
     <button
+      type="button"
       {...rest}
       {...handlers}
       ref={setRefs}
