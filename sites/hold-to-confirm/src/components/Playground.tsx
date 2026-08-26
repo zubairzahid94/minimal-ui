@@ -15,7 +15,7 @@ export function Playground() {
   const [runId, setRunId] = useState(0)
 
   // What actually renders in the preview vs. what the code sample shows as
-  // text for it — same content, but the ring variant's real children is a
+  // text for it: same content, but the ring variant's real children is a
   // component (<PowerIcon />), not a string, so the code sample spells that
   // out literally rather than trying to render the icon as plain text.
   const previewChildren = variant === 'ring' ? <PowerIcon /> : 'Hold to delete'
@@ -67,8 +67,8 @@ export function Playground() {
       <div className="play-preview">
         {/* key forces a fresh HoldButton instance whenever variant/duration/
             runId change, so a previously-confirmed hold never leaves the
-            preview stuck disabled — after switching settings, or after a
-            short delay post-confirm so you can try the same settings again
+            preview stuck disabled, whether after switching settings or after
+            a short delay post-confirm so you can try the same settings again
             without touching a toggle. */}
         <HoldButton
           key={`${variant}-${duration}-${runId}`}

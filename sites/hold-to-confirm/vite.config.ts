@@ -13,7 +13,7 @@ export default defineConfig(({ command }) => ({
         ? ({
             // Import straight from source during dev so edits to the package
             // hot-reload without a build step. Production builds intentionally
-            // do NOT use this alias — they resolve `hold-to-confirm` normally,
+            // do NOT use this alias, they resolve `hold-to-confirm` normally,
             // through node_modules, to the package's actual built `dist/`, so
             // the deployed site demos exactly what `npm install hold-to-confirm`
             // gives someone.

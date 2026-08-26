@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------------
- * Design tokens — library-wide baseline for future minimal-ui sites.
+ * Design tokens: library-wide baseline for future minimal-ui sites.
  * Only --accent and --accent-lifted are hold-to-confirm-specific; a new
  * library's site can copy this whole file and swap just those two hex
  * values (and, if its product needs it, --font-mono).
@@ -37,7 +37,7 @@ pre {
   font-family: var(--font-mono);
 }
 
-/* Scrollbars — theme them to match instead of leaving the OS/browser
+/* Scrollbars: theme them to match instead of leaving the OS/browser
    default gray, on both the page scroll and the code blocks' horizontal
    overflow (`.code-block pre` has `overflow-x: auto`). */
 * {
@@ -135,13 +135,15 @@ button:focus-visible {
   line-height: 1.5;
 }
 
-/* Buttons (chrome only — HoldButton's own fill/ring overlay is internal) */
+/* Buttons (chrome only, HoldButton's own fill/ring overlay is internal) */
 
 .hold-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   height: 36px;
+  min-width: 160px;
   padding: 0 20px;
   border-radius: 999px;
   font-size: 13px;
@@ -155,6 +157,7 @@ button:focus-visible {
 
 .hold-btn.compact {
   height: 32px;
+  min-width: 0;
   padding: 0 16px;
   font-size: 12px;
 }
@@ -203,6 +206,15 @@ button:focus-visible {
   justify-content: space-between;
   margin-bottom: 56px;
   box-shadow: 0 0 0 1px var(--border-soft-weak);
+  transition: opacity 300ms ease-out;
+}
+
+.row-example.deleted {
+  opacity: 0.4;
+}
+
+.row-example.deleted .row-text b {
+  text-decoration: line-through;
 }
 
 .row-left {
