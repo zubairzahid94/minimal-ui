@@ -23,6 +23,7 @@ export interface HoldButtonProps
     | 'onKeyDown'
     | 'onKeyUp'
     | 'onContextMenu'
+    | 'onBlur'
   > {
   onConfirm: () => void
   duration?: number
