@@ -1030,5 +1030,10 @@ git commit -m "feat: assemble full demo site page"
 
 ## Post-plan manual steps (not automated by this plan)
 
-1. Connect the `minimal-ui` GitHub repo to Cloudflare Pages (external dashboard action). Keep the Pages **root directory at the repo root** (not `sites/hold-to-confirm`) — `npm run build -w @sites/hold-to-confirm` needs the workspace root's `node_modules` and won't resolve `-w` from inside the site's own subdirectory. Build command: `npm run build -w @sites/hold-to-confirm`. Output directory: `sites/hold-to-confirm/dist`.
-2. Once deployed, consider adding the live URL to `packages/hold-to-confirm/package.json`'s `homepage` field (currently pointing at the GitHub README) and to the root `README.md`.
+Deployment is via GitHub Actions (`.github/workflows/deploy-site.yml`), not Cloudflare Pages' own Git integration — the workflow builds the package then the site itself, sidestepping the root-directory/`-w` ambiguity a dashboard-driven build would hit. Setup needed (external account actions, one-time):
+
+1. Create a Cloudflare Pages project named `hold-to-confirm` (Cloudflare dashboard, or `wrangler pages project create hold-to-confirm`) if it doesn't already exist. The workflow deploys to this project by name; it does not create it.
+2. Create a Cloudflare API token (dashboard → My Profile → API Tokens) with the "Cloudflare Pages: Edit" permission scoped to your account.
+3. Add two repo secrets (GitHub repo → Settings → Secrets and variables → Actions): `CLOUDFLARE_API_TOKEN` (the token from step 2) and `CLOUDFLARE_ACCOUNT_ID` (found on the Cloudflare dashboard's right sidebar on any domain/account page).
+4. Push to `main` (or run the workflow manually via the Actions tab's "Run workflow" button, since it also has `workflow_dispatch` enabled) to trigger the first deploy.
+5. Once deployed, consider adding the live URL to `packages/hold-to-confirm/package.json`'s `homepage` field (currently pointing at the GitHub README) and to the root `README.md`.
