@@ -11,7 +11,8 @@ export function LiveDemo() {
         key={`fill-${fillRunId}`}
         className="hold-btn"
         color="var(--accent-lifted)"
-        onConfirm={() => setTimeout(() => setFillRunId((n) => n + 1), 900)}
+        onConfirm={() => setTimeout(() => setFillRunId((n) => n + 1), 1800)}
+        confirmedChildren="✓ Deleted."
       >
         Hold to delete
       </HoldButton>
@@ -20,7 +21,8 @@ export function LiveDemo() {
         className="ring-btn"
         variant="ring"
         color="var(--accent-lifted)"
-        onConfirm={() => setTimeout(() => setRingRunId((n) => n + 1), 900)}
+        onConfirm={() => setTimeout(() => setRingRunId((n) => n + 1), 1800)}
+        confirmedChildren="✓"
         aria-label="Hold to power off"
       >
         ⏻

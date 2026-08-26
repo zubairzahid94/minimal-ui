@@ -207,12 +207,6 @@ button:focus-visible {
   color: var(--text-faint);
 }
 
-.row-deleted {
-  font-size: 13px;
-  color: var(--text-faint);
-  margin-bottom: 56px;
-}
-
 /* Code block */
 
 .code-block {
