@@ -15,6 +15,15 @@
     }
   },
   "files": ["dist"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zubairzahid94/minimal-ui.git",
+    "directory": "packages/hold-to-confirm"
+  },
+  "homepage": "https://github.com/zubairzahid94/minimal-ui/tree/main/packages/hold-to-confirm#readme",
+  "bugs": {
+    "url": "https://github.com/zubairzahid94/minimal-ui/issues"
+  },
   "author": "Zubair Zahid",
   "scripts": {
     "dev": "vite --config dev/vite.config.ts",
