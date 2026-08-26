@@ -59,6 +59,19 @@ function registerRingProperty() {
   document.head.appendChild(style)
 }
 
+const CONTENT_FADE_NAME = 'htc-content-fade'
+let contentFadeRegistered = false
+
+// Registered once, lazily, the same way registerRingProperty is: never at
+// module import time, so importing the package stays free of side effects.
+function registerContentFade() {
+  if (contentFadeRegistered || typeof document === 'undefined') return
+  contentFadeRegistered = true
+  const style = document.createElement('style')
+  style.textContent = `@keyframes ${CONTENT_FADE_NAME} { from { opacity: 0 } to { opacity: 1 } }`
+  document.head.appendChild(style)
+}
+
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(() =>
     typeof window === 'undefined'
@@ -114,6 +127,10 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
   useEffect(() => {
     if (variant === 'ring') registerRingProperty()
   }, [variant])
+
+  useEffect(() => {
+    registerContentFade()
+  }, [])
 
   const setRefs = (node: HTMLButtonElement | null) => {
     innerRef.current = node
@@ -184,7 +201,18 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
       }}
     >
       <span style={overlayStyle} aria-hidden="true" />
-      <span style={{ position: 'relative' }}>{displayChildren}</span>
+      {/* key changes exactly once, right when `confirmed` flips true, so this
+          span remounts and its fade-in animation plays for the swap to
+          confirmedChildren, instead of the content just popping in. */}
+      <span
+        key={confirmed ? 'confirmed' : 'idle'}
+        style={{
+          position: 'relative',
+          animation: reducedMotion ? undefined : `${CONTENT_FADE_NAME} 180ms ease-out`,
+        }}
+      >
+        {displayChildren}
+      </span>
     </button>
   )
 })
