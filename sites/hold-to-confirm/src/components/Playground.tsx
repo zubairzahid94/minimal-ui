@@ -11,10 +11,12 @@ const DURATIONS: Duration[] = [1000, 1500, 2000]
 export function Playground() {
   const [variant, setVariant] = useState<Variant>('fill')
   const [duration, setDuration] = useState<Duration>(1500)
+  const [runId, setRunId] = useState(0)
 
   const childrenText = variant === 'ring' ? '⏻' : 'Hold to delete'
+  const confirmedText = variant === 'ring' ? '✓' : '✓ Deleted.'
 
-  const code = `<HoldButton${variant === 'ring' ? ' variant="ring"' : ''} duration={${duration}}>
+  const code = `<HoldButton${variant === 'ring' ? ' variant="ring"' : ''} duration={${duration}} confirmedChildren="${confirmedText}">
   ${childrenText}
 </HoldButton>`
 
@@ -57,16 +59,19 @@ export function Playground() {
       </div>
 
       <div className="play-preview">
-        {/* key forces a fresh HoldButton instance whenever variant/duration
-            change, so a previously-confirmed hold never leaves the preview
-            stuck disabled after switching settings. */}
+        {/* key forces a fresh HoldButton instance whenever variant/duration/
+            runId change, so a previously-confirmed hold never leaves the
+            preview stuck disabled — after switching settings, or after a
+            short delay post-confirm so you can try the same settings again
+            without touching a toggle. */}
         <HoldButton
-          key={`${variant}-${duration}`}
+          key={`${variant}-${duration}-${runId}`}
           className={variant === 'ring' ? 'ring-btn' : 'hold-btn'}
           variant={variant}
           color="var(--accent-lifted)"
           duration={duration}
-          onConfirm={() => {}}
+          onConfirm={() => setTimeout(() => setRunId((n) => n + 1), 1800)}
+          confirmedChildren={confirmedText}
           aria-label={variant === 'ring' ? 'Hold to power off' : undefined}
         >
           {childrenText}
@@ -77,7 +82,9 @@ export function Playground() {
         {'<'}
         <span className="tag">HoldButton</span>
         {variant === 'ring' ? ' variant="ring"' : ''}
-        {` duration={${duration}}>`}
+        {` duration={${duration}} confirmedChildren=`}
+        <span className="accent">{`"${confirmedText}"`}</span>
+        {'>'}
         {`\n  ${childrenText}\n`}
         {'</'}
         <span className="tag">HoldButton</span>
