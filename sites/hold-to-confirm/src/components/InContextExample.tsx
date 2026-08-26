@@ -1,8 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { HoldButton } from 'hold-to-confirm'
 
 export function InContextExample() {
   const [deleted, setDeleted] = useState(false)
+
+  useEffect(() => {
+    if (!deleted) return
+    const timer = setTimeout(() => setDeleted(false), 1600)
+    return () => clearTimeout(timer)
+  }, [deleted])
 
   if (deleted) {
     return <p className="row-deleted">quarterly-report.pdf deleted.</p>
@@ -19,7 +25,7 @@ export function InContextExample() {
           <span>2.4 MB · edited 3d ago</span>
         </div>
       </div>
-      <HoldButton className="hold-btn compact" color="var(--accent)" onConfirm={() => setDeleted(true)}>
+      <HoldButton className="hold-btn compact" color="var(--accent-lifted)" onConfirm={() => setDeleted(true)}>
         Hold to delete
       </HoldButton>
     </div>
