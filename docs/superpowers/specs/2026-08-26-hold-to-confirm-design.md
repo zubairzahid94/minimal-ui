@@ -4,8 +4,9 @@ Date: 2026-08-26
 
 ## Background
 
-Research into jakubantalik.com's mini-library pattern (see conversation) surfaced the
-model to copy: single-purpose, real `npm install`-able React components (not
+Jakub Antalik's Libraries monorepo (jakubantalik.com,
+github.com/Jakubantalik/Libraries) is the explicit inspiration for this project's
+shape: single-purpose, real `npm install`-able React components (not
 copy-paste-source kits like Magic UI / Aceternity / React Bits), each with its own
 tiny demo site (hero → live examples → install → usage → live playground).
 
@@ -102,7 +103,7 @@ Monorepo, npm workspaces (mirrors upstream's shape so a second effect can slot i
 later without restructuring):
 
 ```
-hold-to-confirm/ (repo root)
+minimal-ui/ (repo root)
 ├── packages/
 │   └── hold-to-confirm/
 │       ├── src/
