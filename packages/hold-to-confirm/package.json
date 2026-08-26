@@ -1,6 +1,6 @@
 {
   "name": "hold-to-confirm",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A press-and-hold confirmation button for React: fill or ring progress, keyboard and touch support, zero required styling framework.",
   "license": "MIT",
   "type": "module",

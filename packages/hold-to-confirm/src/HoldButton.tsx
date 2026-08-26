@@ -33,6 +33,13 @@ export interface HoldButtonProps
   onCancel?: () => void
   onProgress?: (progress: number) => void
   children?: ReactNode
+  /** Content shown in place of `children` once the hold is confirmed — e.g.
+   *  a checkmark and "Deleted." The package has no opinion on what "done"
+   *  should look like; omit this and `children` just keeps showing, as
+   *  before. Prefer a plain string here (not nested elements) so the
+   *  accessible-name fallback below can read it — see the Accessibility
+   *  section in the README if you need an icon-only confirmed state. */
+  confirmedChildren?: ReactNode
 }
 
 const RING_PROPERTY_NAME = '--htc-progress'
@@ -86,6 +93,7 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
     className,
     style,
     children,
+    confirmedChildren,
     'aria-label': ariaLabel,
     ...rest
   },
@@ -107,19 +115,37 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
     if (variant === 'ring') registerRingProperty()
   }, [variant])
 
+  // A brief scale pulse marks the confirm instant so it reads as a distinct
+  // "done" moment rather than the fill/ring sweep just quietly stopping.
+  // Uses the Web Animations API (fires once, exactly when `confirmed` flips
+  // true) rather than a CSS class toggle — re-applying the same inline
+  // `animation` value on re-render wouldn't replay it.
+  useEffect(() => {
+    if (!confirmed || reducedMotion) return
+    innerRef.current?.animate(
+      [{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }],
+      { duration: 300, easing: 'ease-out' },
+    )
+  }, [confirmed, reducedMotion])
+
   const setRefs = (node: HTMLButtonElement | null) => {
     innerRef.current = node
     if (typeof forwardedRef === 'function') forwardedRef(node)
     else if (forwardedRef) (forwardedRef as { current: HTMLButtonElement | null }).current = node
   }
 
-  const childText = textFromChildren(children)
+  const displayChildren = confirmed && confirmedChildren !== undefined ? confirmedChildren : children
+  const displayText = textFromChildren(displayChildren)
   // Native <button> gets its accessible name from visible text automatically; only inject a fallback when there's no text at all (icon-only buttons) and the consumer hasn't supplied their own aria-label.
-  const fallbackLabel = ariaLabel ?? (childText ? undefined : 'Hold to confirm')
+  const fallbackLabel = ariaLabel ?? (displayText ? undefined : 'Hold to confirm')
 
   const active = holding || confirmed
   // Reduced motion: the transition always finishes in a fixed 150ms, so it reads as a quick fade cue instead of a progressive fill tracking the real hold duration. The actual hold timing (safety-relevant) never changes — only the visual feedback does.
   const transitionMs = reducedMotion ? 150 : duration
+  // Faint while holding (reads as in-progress, not already done); settles to
+  // near-full opacity once confirmed. Same accent color carries both states
+  // — just deeper when the action has actually completed.
+  const fillOpacity = confirmed ? 0.95 : reducedMotion ? 0.35 : 0.25
 
   const overlayStyle: CSSProperties =
     variant === 'ring'
@@ -144,9 +170,9 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
           transform: `scaleX(${active ? 1 : 0})`,
           transition: holding
             ? `transform ${transitionMs}ms linear`
-            : 'transform 150ms ease-out',
+            : 'transform 150ms ease-out, opacity 250ms ease-out',
           background: color,
-          opacity: reducedMotion ? 0.35 : 0.25,
+          opacity: fillOpacity,
           borderRadius: 'inherit',
           pointerEvents: 'none',
         }
@@ -171,7 +197,7 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
       }}
     >
       <span style={overlayStyle} aria-hidden="true" />
-      <span style={{ position: 'relative' }}>{children}</span>
+      <span style={{ position: 'relative' }}>{displayChildren}</span>
     </button>
   )
 })
