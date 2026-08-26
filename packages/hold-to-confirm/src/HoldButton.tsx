@@ -33,11 +33,11 @@ export interface HoldButtonProps
   onCancel?: () => void
   onProgress?: (progress: number) => void
   children?: ReactNode
-  /** Content shown in place of `children` once the hold is confirmed — e.g.
+  /** Content shown in place of `children` once the hold is confirmed, e.g.
    *  a checkmark and "Deleted." The package has no opinion on what "done"
    *  should look like; omit this and `children` just keeps showing, as
    *  before. Prefer a plain string here (not nested elements) so the
-   *  accessible-name fallback below can read it — see the Accessibility
+   *  accessible-name fallback below can read it. See the Accessibility
    *  section in the README if you need an icon-only confirmed state. */
   confirmedChildren?: ReactNode
 }
@@ -48,7 +48,7 @@ let ringPropertyRegistered = false
 // `@property` must be registered before the browser will interpolate a
 // custom property smoothly; without it, --htc-progress would jump straight
 // from 0% to 100% instead of animating. Registered once, lazily, on first
-// mount of a ring-variant button — never at module import time, so simply
+// mount of a ring-variant button, never at module import time, so simply
 // importing the package has no side effects (keeps `sideEffects: false`
 // accurate for bundlers).
 function registerRingProperty() {
@@ -118,7 +118,7 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
   // A brief scale pulse marks the confirm instant so it reads as a distinct
   // "done" moment rather than the fill/ring sweep just quietly stopping.
   // Uses the Web Animations API (fires once, exactly when `confirmed` flips
-  // true) rather than a CSS class toggle — re-applying the same inline
+  // true) rather than a CSS class toggle. Re-applying the same inline
   // `animation` value on re-render wouldn't replay it.
   useEffect(() => {
     if (!confirmed || reducedMotion) return
@@ -140,11 +140,11 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
   const fallbackLabel = ariaLabel ?? (displayText ? undefined : 'Hold to confirm')
 
   const active = holding || confirmed
-  // Reduced motion: the transition always finishes in a fixed 150ms, so it reads as a quick fade cue instead of a progressive fill tracking the real hold duration. The actual hold timing (safety-relevant) never changes — only the visual feedback does.
+  // Reduced motion: the transition always finishes in a fixed 150ms, so it reads as a quick fade cue instead of a progressive fill tracking the real hold duration. The actual hold timing (safety-relevant) never changes. Only the visual feedback does.
   const transitionMs = reducedMotion ? 150 : duration
   // Faint while holding (reads as in-progress, not already done); settles to
-  // near-full opacity once confirmed. Same accent color carries both states
-  // — just deeper when the action has actually completed.
+  // near-full opacity once confirmed. Same accent color carries both states,
+  // just deeper when the action has actually completed.
   const fillOpacity = confirmed ? 0.95 : reducedMotion ? 0.35 : 0.25
 
   const overlayStyle: CSSProperties =

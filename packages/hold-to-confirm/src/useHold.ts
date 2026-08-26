@@ -100,7 +100,7 @@ export function useHold(options: UseHoldOptions): UseHoldResult {
 
   const onPointerDown = useCallback(
     (event: React.PointerEvent) => {
-      // Ignore right/middle mouse clicks — a destructive action shouldn't be
+      // Ignore right/middle mouse clicks: a destructive action shouldn't be
       // holdable with a non-primary button. Touch/pen report button 0.
       if (event.button !== 0 && event.pointerType === 'mouse') return
       start()
@@ -134,7 +134,7 @@ export function useHold(options: UseHoldOptions): UseHoldResult {
   }, [])
 
   // Focus leaving the button (Alt-Tab, a toast/modal stealing focus,
-  // clicking elsewhere) must cancel a keyboard hold — otherwise the
+  // clicking elsewhere) must cancel a keyboard hold, otherwise the
   // in-flight timeout fires onConfirm with nobody holding anything.
   const onBlur = useCallback(() => cancel(), [cancel])
 
