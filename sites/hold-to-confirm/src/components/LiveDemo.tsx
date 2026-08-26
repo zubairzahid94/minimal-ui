@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { HoldButton } from 'hold-to-confirm'
+import { PowerIcon } from './PowerIcon'
 
 export function LiveDemo() {
   const [fillRunId, setFillRunId] = useState(0)
@@ -25,7 +26,7 @@ export function LiveDemo() {
         confirmedChildren="✓"
         aria-label="Hold to power off"
       >
-        ⏻
+        <PowerIcon />
       </HoldButton>
       <span className="demo-caption">try holding either one</span>
     </div>
