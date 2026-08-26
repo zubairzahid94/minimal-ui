@@ -1030,5 +1030,5 @@ git commit -m "feat: assemble full demo site page"
 
 ## Post-plan manual steps (not automated by this plan)
 
-1. Connect the `minimal-ui` GitHub repo to Cloudflare Pages (external dashboard action), pointing the build at `sites/hold-to-confirm` with build command `npm run build -w @sites/hold-to-confirm` and output directory `sites/hold-to-confirm/dist`.
+1. Connect the `minimal-ui` GitHub repo to Cloudflare Pages (external dashboard action). Keep the Pages **root directory at the repo root** (not `sites/hold-to-confirm`) — `npm run build -w @sites/hold-to-confirm` needs the workspace root's `node_modules` and won't resolve `-w` from inside the site's own subdirectory. Build command: `npm run build -w @sites/hold-to-confirm`. Output directory: `sites/hold-to-confirm/dist`.
 2. Once deployed, consider adding the live URL to `packages/hold-to-confirm/package.json`'s `homepage` field (currently pointing at the GitHub README) and to the root `README.md`.
