@@ -36,6 +36,27 @@ export function App() {
       </section>
 
       <section>
+        <h2>Ring variant (icon-only)</h2>
+        <HoldButton
+          variant="ring"
+          duration={1200}
+          onConfirm={() => record('ring: confirmed')}
+          onCancel={() => record('ring: cancelled')}
+          style={{
+            width: 48,
+            height: 48,
+            borderRadius: '9999px',
+            border: '1px solid #ccc',
+            background: '#fff',
+            cursor: 'pointer',
+            fontSize: 20,
+          }}
+        >
+          ⏻
+        </HoldButton>
+      </section>
+
+      <section>
         <h2>Disabled</h2>
         <HoldButton
           disabled

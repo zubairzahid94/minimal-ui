@@ -23,6 +23,23 @@ export interface HoldButtonProps
   children?: ReactNode
 }
 
+const RING_PROPERTY_NAME = '--htc-progress'
+let ringPropertyRegistered = false
+
+// `@property` must be registered before the browser will interpolate a
+// custom property smoothly; without it, --htc-progress would jump straight
+// from 0% to 100% instead of animating. Registered once, lazily, on first
+// mount of a ring-variant button — never at module import time, so simply
+// importing the package has no side effects (keeps `sideEffects: false`
+// accurate for bundlers).
+function registerRingProperty() {
+  if (ringPropertyRegistered || typeof document === 'undefined') return
+  ringPropertyRegistered = true
+  const style = document.createElement('style')
+  style.textContent = `@property ${RING_PROPERTY_NAME} { syntax: '<percentage>'; inherits: false; initial-value: 0%; }`
+  document.head.appendChild(style)
+}
+
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(() =>
     typeof window === 'undefined'
@@ -74,6 +91,10 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
     onProgress,
   })
 
+  useEffect(() => {
+    if (variant === 'ring') registerRingProperty()
+  }, [variant])
+
   const setRefs = (node: HTMLButtonElement | null) => {
     innerRef.current = node
     if (typeof forwardedRef === 'function') forwardedRef(node)
@@ -81,29 +102,40 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
   }
 
   const childText = textFromChildren(children)
-  // Native <button> gets its accessible name from visible text automatically;
-  // only inject a fallback when there's no text at all (icon-only buttons)
-  // and the consumer hasn't supplied their own aria-label.
   const fallbackLabel = ariaLabel ?? (childText ? undefined : 'Hold to confirm')
 
   const active = holding || confirmed
-  // Reduced motion: the transition always finishes in a fixed 150ms, so it
-  // reads as a quick fade cue instead of a progressive fill tracking the
-  // real hold duration. The actual hold timing (safety-relevant) never
-  // changes — only the visual feedback does.
   const transitionMs = reducedMotion ? 150 : duration
 
-  const overlayStyle: CSSProperties = {
-    position: 'absolute',
-    inset: 0,
-    transformOrigin: 'left center',
-    transform: `scaleX(${active ? 1 : 0})`,
-    transition: holding ? `transform ${transitionMs}ms linear` : 'transform 150ms ease-out',
-    background: color,
-    opacity: reducedMotion ? 0.35 : 0.25,
-    borderRadius: 'inherit',
-    pointerEvents: 'none',
-  }
+  const overlayStyle: CSSProperties =
+    variant === 'ring'
+      ? ({
+          position: 'absolute',
+          inset: -6,
+          borderRadius: '9999px',
+          background: `conic-gradient(${color} var(${RING_PROPERTY_NAME}), transparent 0)`,
+          WebkitMask:
+            'radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px))',
+          mask: 'radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px))',
+          [RING_PROPERTY_NAME]: active ? '100%' : '0%',
+          transition: holding
+            ? `${RING_PROPERTY_NAME} ${transitionMs}ms linear`
+            : `${RING_PROPERTY_NAME} 150ms ease-out`,
+          pointerEvents: 'none',
+        } as CSSProperties)
+      : {
+          position: 'absolute',
+          inset: 0,
+          transformOrigin: 'left center',
+          transform: `scaleX(${active ? 1 : 0})`,
+          transition: holding
+            ? `transform ${transitionMs}ms linear`
+            : 'transform 150ms ease-out',
+          background: color,
+          opacity: reducedMotion ? 0.35 : 0.25,
+          borderRadius: 'inherit',
+          pointerEvents: 'none',
+        }
 
   return (
     <button
@@ -117,7 +149,7 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
       style={{
         position: 'relative',
         isolation: 'isolate',
-        overflow: 'hidden',
+        overflow: variant === 'fill' ? 'hidden' : 'visible',
         userSelect: 'none',
         touchAction: 'none',
         ...style,
