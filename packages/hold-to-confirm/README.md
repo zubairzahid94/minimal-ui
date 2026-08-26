@@ -56,11 +56,10 @@ opinion on what "done" looks like, so it's entirely up to you:
 | `onProgress` | `(progress: number) => void` | | Raw 0–1 progress, for driving your own UI |
 | `className` / `style` | | | Applied to the root `<button>` |
 
-After a successful confirm, the button becomes disabled and a brief scale
-pulse plays, with the fill/ring settling to a fuller opacity of your `color`,
-a clear "done" beat, not just the sweep quietly stopping. There's no
-built-in reset: render a new instance (e.g. via `key`) if you need to allow
-another hold.
+After a successful confirm, the button becomes disabled and the fill/ring
+settles to a fuller opacity of your `color`, a clear "done" beat, not just
+the sweep quietly stopping. There's no built-in reset: render a new
+instance (e.g. via `key`) if you need to allow another hold.
 
 ## Accessibility
 
@@ -74,9 +73,8 @@ another hold.
   `<><Check /> Deleted.</>`) won't be picked up automatically; either pass it
   as a single string, or supply your own `aria-label` alongside it.
 - Respects `prefers-reduced-motion`: the progress cue becomes a quick fade
-  instead of a sweep animation, and the confirm-moment scale pulse is
-  skipped entirely (the opacity settle still plays, it's a color change,
-  not movement). The actual required hold time is unchanged either way.
+  instead of a sweep animation. The actual required hold time is unchanged
+  either way.
 
 ## License
 

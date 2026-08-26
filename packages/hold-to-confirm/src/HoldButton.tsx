@@ -115,19 +115,6 @@ export const HoldButton = forwardRef<HTMLButtonElement, HoldButtonProps>(functio
     if (variant === 'ring') registerRingProperty()
   }, [variant])
 
-  // A brief scale pulse marks the confirm instant so it reads as a distinct
-  // "done" moment rather than the fill/ring sweep just quietly stopping.
-  // Uses the Web Animations API (fires once, exactly when `confirmed` flips
-  // true) rather than a CSS class toggle. Re-applying the same inline
-  // `animation` value on re-render wouldn't replay it.
-  useEffect(() => {
-    if (!confirmed || reducedMotion) return
-    innerRef.current?.animate(
-      [{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }],
-      { duration: 300, easing: 'ease-out' },
-    )
-  }, [confirmed, reducedMotion])
-
   const setRefs = (node: HTMLButtonElement | null) => {
     innerRef.current = node
     if (typeof forwardedRef === 'function') forwardedRef(node)
