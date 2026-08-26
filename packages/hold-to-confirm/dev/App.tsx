@@ -40,6 +40,7 @@ export function App() {
         <HoldButton
           variant="ring"
           duration={1200}
+          aria-label="Hold to power off"
           onConfirm={() => record('ring: confirmed')}
           onCancel={() => record('ring: cancelled')}
           style={{
