@@ -17,7 +17,7 @@
   --accent: #225763; /* hold-to-confirm-specific */
   --accent-lifted: #3f9fb0; /* hold-to-confirm-specific */
   --font-sans: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'Roboto Mono', monospace;
+  --font-mono: "Roboto Mono", monospace;
 }
 
 * {
@@ -143,7 +143,7 @@ button:focus-visible {
   justify-content: center;
   gap: 8px;
   height: 36px;
-  min-width: 160px;
+  min-width: 125px;
   padding: 0 20px;
   border-radius: 999px;
   font-size: 13px;
@@ -151,7 +151,9 @@ button:focus-visible {
   background: var(--surface);
   color: #fff;
   border: none;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--border-soft);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.4),
+    0 0 0 1px var(--border-soft);
   cursor: pointer;
 }
 
@@ -163,13 +165,15 @@ button:focus-visible {
 }
 
 .ring-btn {
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   border-radius: 999px;
   background: var(--surface);
   color: #fff;
   border: none;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--border-soft);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.4),
+    0 0 0 1px var(--border-soft);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
