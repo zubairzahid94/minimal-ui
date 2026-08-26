@@ -5,14 +5,20 @@ import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react()],
   resolve: {
-    alias: {
-      // Import straight from source during dev so edits to the package
-      // hot-reload without a build step — matches upstream's documented
-      // pattern for its own demo sites.
-      'hold-to-confirm': path.resolve(__dirname, '../../packages/hold-to-confirm/src/index.ts'),
-    },
+    alias:
+      command === 'serve'
+        ? ({
+            // Import straight from source during dev so edits to the package
+            // hot-reload without a build step. Production builds intentionally
+            // do NOT use this alias — they resolve `hold-to-confirm` normally,
+            // through node_modules, to the package's actual built `dist/`, so
+            // the deployed site demos exactly what `npm install hold-to-confirm`
+            // gives someone.
+            'hold-to-confirm': path.resolve(__dirname, '../../packages/hold-to-confirm/src/index.ts'),
+          } as Record<string, string>)
+        : {},
   },
-})
+}))
