@@ -1,0 +1,173 @@
+.pg {
+  --pg-weak: #d97a6e;
+  --pg-fair: #d6ab52;
+  --pg-strong: var(--accent-lifted);
+  --pg-band: var(--text-faint);
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.pg[data-band='weak'] { --pg-band: var(--pg-weak); }
+.pg[data-band='fair'] { --pg-band: var(--pg-fair); }
+.pg[data-band='strong'] { --pg-band: var(--pg-strong); }
+
+.pg-field label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  margin-bottom: 8px;
+}
+
+.pg-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.pg-input-row input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: var(--card);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+
+.pg-input-row input:focus-visible {
+  outline: 2px solid var(--accent-lifted);
+  outline-offset: 1px;
+}
+
+.pg-input-row button {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border-soft);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pg-gauge {
+  margin: 20px auto 4px;
+  max-width: 300px;
+}
+
+.pg-gauge svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pg-face {
+  fill: var(--card);
+  stroke: var(--border-soft);
+  stroke-width: 1;
+}
+
+.pg-zone {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: butt;
+}
+
+.pg-zone-weak { stroke: var(--pg-weak); }
+.pg-zone-fair { stroke: var(--pg-fair); }
+.pg-zone-strong { stroke: var(--pg-strong); }
+
+.pg-tick {
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1;
+}
+
+.pg-tick.major {
+  stroke: rgba(255, 255, 255, 0.75);
+  stroke-width: 1.5;
+}
+
+.pg-tick-label {
+  fill: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pg-face-label {
+  fill: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  letter-spacing: 0.12em;
+}
+
+.pg-pin {
+  fill: rgba(255, 255, 255, 0.5);
+}
+
+.pg-needle {
+  stroke: var(--pg-band);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke 150ms ease-out;
+}
+
+.pg-hub {
+  fill: var(--surface);
+  stroke: rgba(255, 255, 255, 0.25);
+}
+
+.pg-hub-cap {
+  fill: var(--pg-band);
+}
+
+.pg-readouts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.pg-readouts div {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--border-soft-weak);
+}
+
+.pg-readouts dt {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+.pg-readouts dd {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.pg-readouts .pg-rating {
+  color: var(--pg-band);
+}
+
+.pg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

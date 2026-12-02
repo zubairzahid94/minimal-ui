@@ -1,0 +1,156 @@
+.tm {
+  --tm-blade: #e2bd4a;
+  --tm-ink: #1d1a12;
+  --tm-metal: #c9ccd1;
+}
+
+.tm-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tm-num {
+  font-size: 28px;
+  color: var(--text);
+}
+
+.tm-unit {
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+.tm-alt {
+  margin-left: 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.tm-body {
+  display: flex;
+  align-items: center;
+}
+
+/* The case: concentric radii, 18px outer around the 10px spool inset 8px. */
+.tm-case {
+  position: relative;
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #2b2b2b, #1a1a1a);
+  border: 1px solid transparent;
+  box-shadow:
+    0 0 0 1px var(--border-soft),
+    0 6px 20px rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+.tm-spool {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: #141414;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.tm-spool span {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 2px;
+  height: 14px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--tm-blade);
+}
+
+.tm-slot {
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  width: 4px;
+  height: 38px;
+  margin-top: -19px;
+  border-radius: 2px 0 0 2px;
+  background: #0b0b0b;
+}
+
+.tm-track {
+  position: relative;
+  flex: 1;
+  height: 76px;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.tm-tape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 34px;
+  margin-top: -17px;
+  background-color: var(--tm-blade);
+  background-image:
+    linear-gradient(to right, var(--tm-ink) 0 1px, transparent 1px),
+    linear-gradient(to right, var(--tm-ink) 0 1px, transparent 1px),
+    linear-gradient(to right, var(--tm-ink) 0 1.5px, transparent 1.5px);
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.tm-label {
+  position: absolute;
+  bottom: 3px;
+  transform: translateX(calc(-100% - 2px));
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--tm-ink);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* The hook at the end of the blade. The visible tab is thin; the hit area
+   around it is 44px wide. */
+.tm-tab {
+  position: absolute;
+  left: -3px;
+  top: 50%;
+  width: 6px;
+  height: 50px;
+  margin-top: -25px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #9da1a8, var(--tm-metal) 45%, #8d9198);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tm-tab::before {
+  content: '';
+  position: absolute;
+  inset: -6px -19px;
+}
+
+.tm-tab:active {
+  cursor: grabbing;
+}
+
+.tm-tab:focus-visible {
+  outline: 2px solid var(--accent-lifted);
+  outline-offset: 4px;
+}
+
+.tm-hint {
+  margin: 18px 0 0;
+  font-size: 11.5px;
+  color: var(--text-faint);
+}

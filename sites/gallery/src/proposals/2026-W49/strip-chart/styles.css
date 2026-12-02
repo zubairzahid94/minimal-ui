@@ -1,0 +1,117 @@
+.sc {
+  --sc-ink: var(--accent-lifted);
+}
+
+.sc-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.sc-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sc-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+.sc-value {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.sc-unit {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.sc-probe {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.sc-paper {
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--border-soft-weak);
+  overflow: hidden;
+}
+
+.sc-paper canvas {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+  --sc-ink: var(--accent-lifted);
+}
+
+.sc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sc-btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--border-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: scale 150ms ease-out;
+}
+
+.sc-btn:not(:disabled):active {
+  scale: 0.96;
+}
+
+.sc-btn[data-paused='true'] {
+  color: var(--accent-lifted);
+}
+
+.sc-feed {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  font-size: 12px;
+}
+
+.sc-feed button {
+  background: none;
+  border: none;
+  padding: 0 0 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+  cursor: pointer;
+}
+
+.sc-feed button[aria-pressed='true'] {
+  color: #fff;
+  border-bottom: 1.5px solid var(--accent-lifted);
+}
+
+.sc-feed .sc-unit {
+  margin-left: 0;
+}
