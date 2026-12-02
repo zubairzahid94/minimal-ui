@@ -3,13 +3,16 @@
 Small, single-purpose, real `npm install`-able React UI components, inspired by
 [Jakub Antalik's Libraries](https://github.com/Jakubantalik/Libraries).
 
+**Gallery: [minimal-ui.pages.dev](https://minimal-ui.pages.dev)**
+
 ## Packages
 
 | Package | Description | Demo |
 |---|---|---|
-| [`hold-to-confirm`](packages/hold-to-confirm) | A press-and-hold confirmation button for destructive or high-stakes actions | [hold-to-confirm.pages.dev](https://hold-to-confirm.pages.dev/) |
+| [`hold-to-confirm`](packages/hold-to-confirm) | A press-and-hold confirmation button for destructive or high-stakes actions | [minimal-ui.pages.dev/hold-to-confirm](https://minimal-ui.pages.dev/hold-to-confirm) |
 
-Each package lives under `packages/<name>`, is published to npm standalone, and
-has its own demo site under `sites/<name>` (Vite + React, deployed to
-Cloudflare Pages via `.github/workflows/deploy-site.yml`). Add a row here for
-each new package as it ships.
+Each package lives under `packages/<name>` and is published to npm standalone:
+merging a version bump to `main` publishes it automatically, with provenance.
+All demos live in one gallery app under `sites/gallery` (Vite + React,
+deployed to Cloudflare Pages: `main` to production, every other branch to a
+preview).
