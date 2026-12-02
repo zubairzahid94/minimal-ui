@@ -15,8 +15,8 @@ as a package in this skill.
 Read in full, every round:
 
 - `CLAUDE.md`
-- `docs/inspirations.md`, and look at `docs/inspirations/prism-color-picker.png`
-  if it exists. The prism picker is the bar every candidate is measured against.
+- `docs/inspirations.md`. The prism picker described there is the bar every
+  candidate is measured against.
 - `docs/ledger.md`: shipped, rejected (with reasons), saturated patterns.
 - The four taste skills, as files: `.claude/skills/emil-design-eng/SKILL.md`,
   `better-ui/SKILL.md`, `better-motion/SKILL.md`,

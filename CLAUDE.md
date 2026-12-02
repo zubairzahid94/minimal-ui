@@ -62,10 +62,10 @@ install, usage, playground. Proposal prototypes live in
 comment in `src/proposals/registry.ts`.
 
 Deploys run through `.github/workflows/deploy-gallery.yml`: main goes to
-production at https://minimal-ui-9ew.pages.dev, every other branch gets a preview,
+production at https://minimalui.pages.dev, every other branch gets a preview,
 and the preview URL is posted as the commit status `preview` and as a PR
-comment. The `-9ew` suffix is Cloudflare's (the bare `minimal-ui.pages.dev`
-belongs to someone else): read preview URLs from the commit status, never
+comment. The Pages project is `minimalui` (the `minimal-ui` name belongs to
+another Cloudflare account). Read preview URLs from the commit status, never
 build them by hand.
 
 ## Done means

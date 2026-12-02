@@ -95,7 +95,7 @@ one-line reason in that table.
 ## 7. Bookkeeping
 
 - README: add a row to the Packages table, demo link
-  `https://minimal-ui-9ew.pages.dev/<slug>`.
+  `https://minimalui.pages.dev/<slug>`.
 - Ledger: add a Shipped row (package, `0.1.0`, today, one line on the gap).
 
 ## 8. Done means

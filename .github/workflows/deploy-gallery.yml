@@ -1,8 +1,8 @@
 name: Deploy gallery
 
-# One Cloudflare Pages project, `minimal-ui`.
-#   push to main          -> production (minimal-ui-9ew.pages.dev)
-#   push to any branch    -> preview (<branch-alias>.minimal-ui-9ew.pages.dev)
+# One Cloudflare Pages project, `minimalui`.
+#   push to main          -> production (minimalui.pages.dev)
+#   push to any branch    -> preview (<branch-alias>.minimalui.pages.dev)
 #   PR opened / reopened  -> preview for the head branch, so a PR opened after
 #                            its last push still gets its preview comment
 # The preview URL is posted as a commit status named `preview` (always), and
@@ -65,8 +65,8 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          if ! npx --yes wrangler@3 pages project list 2>/dev/null | grep -qw minimal-ui; then
-            npx --yes wrangler@3 pages project create minimal-ui --production-branch=main
+          if ! npx --yes wrangler@3 pages project list 2>/dev/null | grep -qw minimalui; then
+            npx --yes wrangler@3 pages project create minimalui --production-branch=main
           fi
 
       - name: Deploy to Cloudflare Pages
@@ -75,7 +75,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy sites/gallery/dist --project-name=minimal-ui --branch=${{ env.BRANCH }} --commit-hash=${{ env.SHA }}
+          command: pages deploy sites/gallery/dist --project-name=minimalui --branch=${{ env.BRANCH }} --commit-hash=${{ env.SHA }}
 
       - name: Resolve preview URL
         id: url
@@ -84,7 +84,7 @@ jobs:
           DEPLOY_URL: ${{ steps.deploy.outputs.deployment-url }}
         run: |
           if [ "$BRANCH" = "main" ]; then
-            url="https://minimal-ui-9ew.pages.dev"
+            url="https://minimalui.pages.dev"
           else
             # Prefer the stable branch alias; fall back to the per-deploy URL.
             url="${ALIAS_URL:-$DEPLOY_URL}"

@@ -60,8 +60,6 @@ jakub.kr. Skills: `.claude/skills/better-ui`, `better-motion`,
 
 ## Chris Tate's prism color picker
 
-![Prism color picker](inspirations/prism-color-picker.png)
-
 **This is the bar.** Useful, unique, motion-native.
 
 - **A familiar control, reimagined through a real physical metaphor.** It is
