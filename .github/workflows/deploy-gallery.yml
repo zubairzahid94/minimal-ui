@@ -1,8 +1,8 @@
 name: Deploy gallery
 
 # One Cloudflare Pages project, `minimal-ui`.
-#   push to main          -> production (minimal-ui.pages.dev)
-#   push to any branch    -> preview (<branch-alias>.minimal-ui.pages.dev)
+#   push to main          -> production (minimal-ui-9ew.pages.dev)
+#   push to any branch    -> preview (<branch-alias>.minimal-ui-9ew.pages.dev)
 #   PR opened / reopened  -> preview for the head branch, so a PR opened after
 #                            its last push still gets its preview comment
 # The preview URL is posted as a commit status named `preview` (always), and
@@ -84,7 +84,7 @@ jobs:
           DEPLOY_URL: ${{ steps.deploy.outputs.deployment-url }}
         run: |
           if [ "$BRANCH" = "main" ]; then
-            url="https://minimal-ui.pages.dev"
+            url="https://minimal-ui-9ew.pages.dev"
           else
             # Prefer the stable branch alias; fall back to the per-deploy URL.
             url="${ALIAS_URL:-$DEPLOY_URL}"
