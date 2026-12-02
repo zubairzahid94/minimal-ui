@@ -33,8 +33,14 @@ git fetch origin
 git switch -c "proposals/$WEEK" origin/main
 ```
 
-If `origin/proposals/$WEEK` already exists, a round is in flight: stop and ask
-the owner whether to resume it or start over.
+If `origin/proposals/$WEEK` already exists, check the ledger's "Proposed and
+rejected" table for rows with that week:
+
+- **Rows exist:** that round is closed. Take the next round id, `$WEEK-2`,
+  then `$WEEK-3`, the first with no `origin/proposals/<id>` branch, and use it
+  as `WEEK` from here on: branch, prototype folder, URLs and ledger rows.
+- **No rows:** a round is in flight. Stop and ask the owner whether to resume
+  it or start over.
 
 ## 3. Generate, then cut
 
@@ -98,9 +104,14 @@ commit status named `preview`. Wait for the run, then read the status:
 
 ```bash
 SHA=$(git rev-parse HEAD)
-gh run watch "$(gh run list --branch "proposals/$WEEK" --workflow deploy-gallery.yml --limit 1 --json databaseId --jq '.[0].databaseId')" --exit-status
+# The run takes a few seconds to register after a push; wait for it by commit.
+until RUN=$(gh run list --commit "$SHA" --workflow deploy-gallery.yml --json databaseId --jq '.[0].databaseId') && [ -n "$RUN" ]; do sleep 5; done
+gh run watch "$RUN" --exit-status
 gh api "repos/{owner}/{repo}/commits/$SHA/status" --jq '.statuses[] | select(.context=="preview") | .target_url'
 ```
+
+A new preview hostname can fail TLS for a minute or two while Cloudflare
+issues its certificate. Retry the URL before calling it broken.
 
 Without `gh`, use the session's GitHub tools for the same two reads. If the
 run fails, fix it and push again; a link that does not load is not a
@@ -118,7 +129,8 @@ Then **stop and wait.** The round resumes only on the owner's reply.
 The reply may be a bare number (`2`) or a number plus changes
 (`2, but make the dial snap to 15deg`). Carry the changes verbatim into the
 build. If the reply picks none, record every proposal as rejected (step 8),
-push the ledger to main through a small PR, and end the round.
+push the ledger to main through a small PR, and end the round. Keep the
+`proposals/<WEEK>` branch: it is the round's history.
 
 ## 8. Log the rejects, then build
 
