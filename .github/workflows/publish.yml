@@ -1,0 +1,78 @@
+name: Publish packages
+
+# On every push to main, publish each packages/* whose package.json version
+# is not on npm yet, with provenance, then tag it <name>@<version>. Versions
+# already on npm are skipped, so this is safe to re-run. Bumping "version" in a
+# package's package.json is the only release step.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/**'
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push release tags
+      id-token: write # npm provenance
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+          cache: npm
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Fails fast on a missing, expired or revoked NPM_TOKEN, even on runs
+      # where every version is already published and nothing else would hit npm.
+      - name: Verify npm token
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: echo "Publishing as $(npm whoami)"
+
+      - name: Publish unpublished versions
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          published=0
+          for dir in packages/*/; do
+            dir="${dir%/}"
+            [ -f "$dir/package.json" ] || continue
+            name=$(node -p "require('./$dir/package.json').name")
+            version=$(node -p "require('./$dir/package.json').version")
+            private=$(node -p "!!require('./$dir/package.json').private")
+            if [ "$private" = "true" ]; then
+              echo "skip $name: private"
+              continue
+            fi
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "skip $name@$version: already on npm"
+              continue
+            fi
+            echo "::group::publish $name@$version"
+            npm run typecheck -w "./$dir"
+            npm run build -w "./$dir"
+            npm publish -w "./$dir" --provenance --access public
+            git tag "$name@$version"
+            git push origin "$name@$version"
+            echo "::endgroup::"
+            echo "- \`$name@$version\`" >> "$GITHUB_STEP_SUMMARY"
+            published=$((published + 1))
+          done
+          echo "Published $published package(s)."

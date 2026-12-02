@@ -1,0 +1,22 @@
+import type { ComponentType } from 'react'
+
+export interface ComponentEntry {
+  /** Route segment, also the npm package name. */
+  slug: string
+  /** Display name for the index page. */
+  name: string
+  /** One sentence: what it is and when to reach for it. */
+  description: string
+  /** Lazy page module, so each component's page and package load on demand. */
+  load: () => Promise<{ default: ComponentType }>
+}
+
+// Newest first. build-component appends an entry here for every shipped package.
+export const COMPONENTS: ComponentEntry[] = [
+  {
+    slug: 'hold-to-confirm',
+    name: 'Hold to confirm',
+    description: 'A press-and-hold button for destructive actions. Hard to trigger by accident.',
+    load: () => import('./hold-to-confirm'),
+  },
+]
