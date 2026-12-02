@@ -18,6 +18,9 @@ addresses the reason.
 
 | Idea | Week | Date | Reason |
 |---|---|---|---|
+| Tape measure: numeric input as a retractable tape, flick to coast, settles on whole units | 2026-W49 | 2026-12-02 | Owner: "I do not like any of these, the tape measure looks useful". Useful, but did not land. |
+| Pressure gauge: password strength meter with a spring-driven needle | 2026-W49 | 2026-12-02 | Owner: not useful ("all other not"). |
+| Strip-chart recorder: live metric chart with paper feed and a pen carriage | 2026-W49 | 2026-12-02 | Owner: not useful ("all other not"). |
 
 ## Saturated patterns to avoid
 
