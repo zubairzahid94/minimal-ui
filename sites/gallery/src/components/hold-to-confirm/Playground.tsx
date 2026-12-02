@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { HoldButton } from 'hold-to-confirm'
-import { CodeBlock } from './CodeBlock'
+import { CodeBlock } from '../../shared/CodeBlock'
 import { PowerIcon } from './PowerIcon'
 
 type Variant = 'fill' | 'ring'
@@ -28,7 +28,7 @@ export function Playground() {
 
   return (
     <div className="section">
-      <div className="label">Playground</div>
+      <h2 className="label">Playground</h2>
 
       <div className="play-row">
         <span className="key">variant</span>

@@ -1,4 +1,4 @@
-import { CodeBlock } from './CodeBlock'
+import { CodeBlock } from '../../shared/CodeBlock'
 
 const USAGE_CODE = `import { HoldButton } from 'hold-to-confirm'
 
@@ -9,7 +9,7 @@ const USAGE_CODE = `import { HoldButton } from 'hold-to-confirm'
 export function UsageSection() {
   return (
     <div className="section">
-      <div className="label">Usage</div>
+      <h2 className="label">Usage</h2>
       <CodeBlock code={USAGE_CODE}>
         <span className="comment">import</span>
         {' { '}
