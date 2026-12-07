@@ -1,0 +1,166 @@
+.gc {
+  --gc-accent: #e8734a;
+  max-width: 360px;
+  -webkit-tap-highlight-color: transparent;
+  margin: 0 auto;
+}
+
+.gc-readout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.gc-time {
+  font-size: 32px;
+  color: var(--text);
+  min-width: 5ch;
+}
+
+.gc-ampm {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  transition: scale 150ms ease-out;
+}
+
+.gc-ampm:not(:disabled):active {
+  scale: 0.96;
+}
+
+.gc-ampm:focus-visible,
+.gc-face-wrap:focus-visible {
+  outline: 2px solid var(--gc-accent);
+  outline-offset: 4px;
+}
+
+.gc-meta {
+  margin-left: auto;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: right;
+  color: var(--text-faint);
+}
+
+.gc-face-wrap {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.gc-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.gc-face:active {
+  cursor: grabbing;
+}
+
+.gc-dial {
+  fill: #151515;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1;
+}
+
+/* A faint disc marks where a press grabs the hour hand. */
+.gc-hour-zone {
+  fill: rgba(255, 255, 255, 0.025);
+}
+
+.gc-tick {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1;
+}
+
+.gc-tick-major {
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 2;
+}
+
+.gc-num {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  fill: rgba(255, 255, 255, 0.7);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.gc-hand-hour {
+  fill: rgba(255, 255, 255, 0.92);
+}
+
+.gc-hand-minute {
+  fill: var(--gc-accent);
+}
+
+.gc-grip {
+  fill: none;
+  stroke: var(--gc-accent);
+  stroke-opacity: 0.45;
+  stroke-width: 1.5;
+}
+
+.gc-hub {
+  fill: #151515;
+  stroke: var(--gc-accent);
+  stroke-width: 2;
+}
+
+.gc-day {
+  fill: #5b8fb8;
+}
+
+.gc-night {
+  fill: #10182b;
+}
+
+.gc-sun {
+  fill: #ffd166;
+}
+
+.gc-moon {
+  fill: #e9e4d4;
+}
+
+.gc-moon-cut {
+  fill: #10182b;
+}
+
+.gc-aperture-rim {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.18);
+  stroke-width: 1;
+}
+
+.gc-hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.gc-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
