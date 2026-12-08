@@ -14,6 +14,12 @@ export interface ComponentEntry {
 // Newest first. build-component appends an entry here for every shipped package.
 export const COMPONENTS: ComponentEntry[] = [
   {
+    slug: 'run-rail',
+    name: 'Run rail',
+    description: 'A step list for agent runs, deploys and imports. Light flows from step to step as each one finishes.',
+    load: () => import('./run-rail'),
+  },
+  {
     slug: 'hold-to-confirm',
     name: 'Hold to confirm',
     description: 'A press-and-hold button for destructive actions. Hard to trigger by accident.',

@@ -10,6 +10,7 @@ Small, single-purpose, real `npm install`-able React UI components, inspired by
 | Package | Description | Demo |
 |---|---|---|
 | [`hold-to-confirm`](packages/hold-to-confirm) | A press-and-hold confirmation button for destructive or high-stakes actions | [minimalui.pages.dev/hold-to-confirm](https://minimalui.pages.dev/hold-to-confirm) |
+| [`run-rail`](packages/run-rail) | A step list for long runs where light flows from step to step as each finishes | [minimalui.pages.dev/run-rail](https://minimalui.pages.dev/run-rail) |
 
 Each package lives under `packages/<name>` and is published to npm standalone:
 merging a version bump to `main` publishes it automatically, with provenance.
