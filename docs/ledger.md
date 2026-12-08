@@ -24,6 +24,7 @@ addresses the reason.
 | Jog-shuttle scrubber: timeline seek as a flywheel jog wheel inside a spring-return shuttle ring | 2026-W50 | 2026-12-08 | Owner: "the component looks very cheap, and are not useful. Nobody's gonna use them as well, and doesn't impress me." Asked for polish from the UI skills and pointed at vibrant.design. |
 | Geared clock time picker: minute hand drives the hour hand through one gear train, day and night disc sets AM or PM | 2026-W50 | 2026-12-08 | Owner: "the component looks very cheap, and are not useful. Nobody's gonna use them as well, and doesn't impress me." Asked for polish from the UI skills and pointed at vibrant.design. |
 | Gated shifter: segmented control as a gear lever whose slot doglegs before the risky option | 2026-W50 | 2026-12-08 | Owner: "the component looks very cheap, and are not useful. Nobody's gonna use them as well, and doesn't impress me." Asked for polish from the UI skills and pointed at vibrant.design. |
+| Secret glass: secret field under frosted glass that wipes clear from the tap point and regrows as the auto-hide countdown | 2026-W50-2 | 2026-12-08 | not picked (the owner picked Run rail and Limit glow from this round) |
 
 ## Saturated patterns to avoid
 
@@ -41,6 +42,12 @@ gap analysis in
 - Floating docks
 - Number tickers
 - Confetti
+- Glowing or rippling file dropzones (cult/ui Halo Dropzone, several on
+  21st.dev). Found in 2026-W50-2.
+- AI inline-edit diffs that stream a rewrite in place (Kokonut UI AI Inline
+  Edit). Found in 2026-W50-2.
+- Streaming-text word fades and tinted carets (assistant-ui, Streamdown).
+  Found in 2026-W50-2.
 
 Add a pattern here when a proposal round's web search finds it already
 covered by a free kit.

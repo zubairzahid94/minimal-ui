@@ -19,6 +19,33 @@ github.com/Jakubantalik/Libraries
   "it is in my app" as fast as possible, with no marketing copy.
 - The component is the product. The site is a manual, not a landing page.
 
+## Jakub Antalik's Libraries.dev
+
+libraries.dev, source at github.com/Jakubantalik/Libraries.dev. Read
+`skills/libraries-dev/SKILL.md` and its `references/` there: one file per
+library with its placement rules, props and recipes.
+
+**This is the competition. Take the craft, the shape and the placement rules,
+then win on needs it does not cover.**
+
+- Effects for real product states, not new controls: a beam on the input
+  while a model streams, orbs while an agent thinks, a wave that carries
+  Confirm into its receipt, a glow that rises with a voice. Each one wraps an
+  element the app already has and takes its state from the app (`active`
+  from the real loading flag).
+- Placement rules are part of the product: under 2 seconds of waiting gets
+  nothing, 2 seconds gets orbs, over 3 seconds also gets a beam; never two
+  effects on one element or on neighbours.
+- Light built in layers. Border beam is a masked conic stroke, an inner
+  glow and a blurred bloom, each with its own opacity tuned per size and per
+  theme (dark stroke `0.26`, inner `0.42`, bloom `0.24` for the default
+  size), animated through registered `@property` angles, with a slow hue
+  drift. `active` fades in over `0.6s` and out over `0.5s`.
+- Few props with excellent defaults: `size`, `colorVariant`, `theme`,
+  `strength`, `active`. Pro tuning lives elsewhere.
+- Offscreen instances pause, reduced motion is handled, state goes on the
+  real control (`aria-busy`, a label, a live region), never on the effect.
+
 ## Emil Kowalski
 
 emilkowal.ski, Sonner, Vaul. Skill: `.claude/skills/emil-design-eng`.
