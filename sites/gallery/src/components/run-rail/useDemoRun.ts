@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { formatElapsed, type RunStep, type RunStepStatus } from 'run-rail'
+import { formatElapsed, type RunStep, type RunStepStatus } from '@zubairzahid94/run-rail'
 
 export interface DemoStep {
   id: string

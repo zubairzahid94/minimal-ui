@@ -1,5 +1,5 @@
 {
-  "name": "run-rail",
+  "name": "@zubairzahid94/run-rail",
   "version": "0.1.0",
   "description": "A step list for long runs in React: light flows down a rail into each step's lamp as agent, deploy or import steps finish. Driven by your real step state.",
   "license": "MIT",
