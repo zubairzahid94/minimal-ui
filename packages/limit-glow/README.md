@@ -64,6 +64,7 @@ counts as several, as it does in most server-side length checks.
 Styles ship inside the package and are added to the document head on the
 client, before the first paint of the first LimitGlow. Server-rendered HTML
 carries no LimitGlow CSS until the component mounts.
+
 LimitGlow never blocks typing past the limit (that loses what the user
 wrote); validate on submit with `over` or `remaining`.
 
