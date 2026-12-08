@@ -57,7 +57,9 @@ function of the field's state:
 />
 ```
 
-Limits are counted by code point, so an emoji counts as one character.
+Limits are counted by Unicode code point. A single emoji counts as one
+character; a flag, a skin-tone emoji or a joined emoji such as a family
+counts as several, as it does in most server-side length checks.
 LimitGlow never blocks typing past the limit (that loses what the user
 wrote); validate on submit with `over` or `remaining`.
 

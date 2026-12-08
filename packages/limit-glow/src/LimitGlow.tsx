@@ -3,6 +3,7 @@ import {
   useCallback,
   useEffect,
   useId,
+  useInsertionEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -17,7 +18,7 @@ import { borderHalves } from './borderHalves'
 export type LimitBand = 'ok' | 'low' | 'zero' | 'over'
 
 export interface LimitState {
-  /** Characters typed, counted by code point so an emoji counts once. */
+  /** Characters typed, counted by Unicode code point (see the README on emoji). */
   count: number
   max: number
   /** Characters left; negative once over. */
@@ -103,7 +104,9 @@ export const LimitGlow = forwardRef<HTMLTextAreaElement, LimitGlowProps>(functio
   const lastBand = useRef<LimitBand | null>(null)
   const prevOverflow = useRef(Math.max(0, [...value].length - max))
 
-  useEffect(() => {
+  // Insertion effects run before layout and paint, so the first frame is
+  // already styled.
+  useInsertionEffect(() => {
     injectStyles()
   }, [])
 
