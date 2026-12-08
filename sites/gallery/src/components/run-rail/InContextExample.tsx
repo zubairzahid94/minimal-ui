@@ -14,7 +14,7 @@ export function InContextExample() {
           <b>Production deploy</b>
           <span>main · fix checkout rounding</span>
         </div>
-        <button type="button" className="rrp-light-btn" onClick={run.run}>
+        <button type="button" className="rrp-light-btn" onClick={run.run} disabled={run.running}>
           {run.running ? 'Deploying' : finished ? 'Redeploy' : 'Deploy'}
         </button>
       </div>

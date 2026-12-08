@@ -36,8 +36,17 @@ A live elapsed time for the running step, from real timestamps:
 ```tsx
 import { RunRail, useRunTimer } from 'run-rail'
 
-const time = useRunTimer(step.startedAt, step.endedAt) // "2.4s", ticking while running
+// startedAt and endedAt from Date.now(): "2.4s", ticking while running
+const time = useRunTimer(step.startedAt, step.endedAt)
+
+// Recorded with performance.now()? Pass the matching clock.
+const time = useRunTimer(step.startedAt, step.endedAt, performance.now.bind(performance))
 ```
+
+The hook returns `undefined` for a running step until the component mounts,
+so server and client renders match. Both exports are client code: the
+package entry is marked `'use client'`, so a Next.js Server Component can
+import `RunRail` directly and pass it plain step data.
 
 On a light surface:
 

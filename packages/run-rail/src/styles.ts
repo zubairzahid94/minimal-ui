@@ -24,6 +24,13 @@ export const RUN_RAIL_CSS = `
   --runrail-l: 0.82;
   --runrail-fail: oklch(0.7 0.19 25);
   --runrail-fail-text: oklch(0.78 0.12 25);
+  --runrail-sweep-l: 0.9;
+  position: relative;
+}
+
+/* The positioning box for the rail and the list. Lamps are measured in its
+   coordinates, so padding or borders on the root never shift the rail. */
+.runrail-track {
   position: relative;
   padding: 8px 0;
 }
@@ -42,6 +49,9 @@ export const RUN_RAIL_CSS = `
   --runrail-l: 0.62;
   --runrail-fail: oklch(0.6 0.21 25);
   --runrail-fail-text: oklch(0.52 0.18 25);
+  /* Dark enough to keep the running label above 4.5:1 on a light surface
+     as the sweep passes. */
+  --runrail-sweep-l: 0.45;
 }
 
 .runrail-list {
@@ -54,7 +64,7 @@ export const RUN_RAIL_CSS = `
 /* The rail: a groove, with the light as a scaled layer inside it. */
 .runrail-rail {
   position: absolute;
-  left: calc(16px + var(--runrail-lamp) / 2 - 1px);
+  inset-inline-start: calc(16px + var(--runrail-lamp) / 2 - 1px);
   width: 2px;
   border-radius: 1px;
   background: var(--runrail-groove);
@@ -65,8 +75,7 @@ export const RUN_RAIL_CSS = `
   position: absolute;
   inset: 0;
   border-radius: 1px;
-  transform-origin: top;
-  transition: transform 700ms var(--runrail-ease), filter 300ms ease-out;
+  transition: clip-path 700ms var(--runrail-ease), filter 300ms ease-out, opacity 200ms ease-out;
 }
 
 .runrail-fill[data-failed] {
@@ -113,15 +122,19 @@ export const RUN_RAIL_CSS = `
   margin-top: -2px;
 }
 
+/* The core is always 18px and scales down to 8px (0.444) while queued or
+   running, so growing into a done lamp is a transform, not a layout change.
+   Shadows on the small core are drawn 2.25x so they read at their visual
+   size after the scale. */
 .runrail-core {
-  width: 8px;
-  height: 8px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: var(--runrail-core-idle);
-  box-shadow: inset 0 0 0 1px var(--runrail-ring-idle);
+  box-shadow: inset 0 0 0 2.25px var(--runrail-ring-idle);
+  scale: 0.444;
   transition:
-    width 300ms var(--runrail-ease),
-    height 300ms var(--runrail-ease),
+    scale 300ms var(--runrail-ease),
     background-color 300ms ease-out,
     box-shadow 300ms ease-out;
 }
@@ -154,8 +167,8 @@ export const RUN_RAIL_CSS = `
 .runrail-step[data-status="running"] .runrail-core {
   background: oklch(var(--runrail-l) 0.14 var(--runrail-h));
   box-shadow:
-    0 0 0 3px oklch(0.75 0.15 var(--runrail-h) / 0.18),
-    0 0 14px oklch(0.75 0.17 var(--runrail-h) / 0.7);
+    0 0 0 6.75px oklch(0.75 0.15 var(--runrail-h) / 0.18),
+    0 0 31.5px oklch(0.75 0.17 var(--runrail-h) / 0.7);
 }
 
 .runrail-step[data-status="running"] .runrail-ring {
@@ -165,8 +178,7 @@ export const RUN_RAIL_CSS = `
 
 .runrail-step[data-status="done"] .runrail-core,
 .runrail-step[data-status="failed"] .runrail-core {
-  width: 18px;
-  height: 18px;
+  scale: 1;
   background: oklch(calc(var(--runrail-l) + 0.02) 0.12 var(--runrail-h));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
@@ -187,7 +199,7 @@ export const RUN_RAIL_CSS = `
 
 .runrail-step[data-status="skipped"] .runrail-core {
   background: transparent;
-  box-shadow: inset 0 0 0 1px var(--runrail-ring-idle);
+  box-shadow: inset 0 0 0 2.25px var(--runrail-ring-idle);
   opacity: 0.6;
 }
 
@@ -229,6 +241,7 @@ export const RUN_RAIL_CSS = `
 
 .runrail-detail {
   overflow: hidden;
+  overflow-wrap: anywhere;
   font-family: ui-monospace, "SF Mono", "Roboto Mono", Menlo, monospace;
   font-size: 12px;
   line-height: 18px;
@@ -287,7 +300,7 @@ export const RUN_RAIL_CSS = `
       90deg,
       var(--runrail-text) 0%,
       var(--runrail-text) 40%,
-      oklch(var(--runrail-l) 0.12 var(--runrail-h)) 50%,
+      oklch(var(--runrail-sweep-l) 0.12 var(--runrail-h)) 50%,
       var(--runrail-text) 60%,
       var(--runrail-text) 100%
     );
@@ -313,6 +326,11 @@ export const RUN_RAIL_CSS = `
   .runrail-detail-wrap {
     transition: none;
   }
+
+  /* The lamp changes size and colour at once instead of growing. */
+  .runrail-core {
+    transition: background-color 200ms ease-out, box-shadow 200ms ease-out;
+  }
 }
 
 @keyframes runrail-spin {
@@ -324,8 +342,8 @@ export const RUN_RAIL_CSS = `
 @keyframes runrail-breathe {
   50% {
     box-shadow:
-      0 0 0 5px oklch(0.75 0.15 var(--runrail-h) / 0.1),
-      0 0 22px oklch(0.75 0.17 var(--runrail-h) / 0.9);
+      0 0 0 11.25px oklch(0.75 0.15 var(--runrail-h) / 0.1),
+      0 0 49.5px oklch(0.75 0.17 var(--runrail-h) / 0.9);
   }
 }
 
@@ -358,7 +376,7 @@ export const RUN_RAIL_CSS = `
   .runrail-core {
     forced-color-adjust: none;
     background: Canvas;
-    box-shadow: inset 0 0 0 1px CanvasText;
+    box-shadow: inset 0 0 0 2.25px CanvasText;
   }
 
   .runrail-step[data-status="running"] .runrail-core,

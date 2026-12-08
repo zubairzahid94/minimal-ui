@@ -21,10 +21,13 @@ export function App() {
       if (runId.current !== id) return
       setStatuses((s) => s.map((v, j) => (j === i ? 'running' : v)))
       const t0 = performance.now()
-      const timer = setInterval(() => setTimes((t) => t.map((v, j) => (j === i ? performance.now() - t0 : v))), 100)
+      const sample = () => setTimes((t) => t.map((v, j) => (j === i ? performance.now() - t0 : v)))
+      // A stale run stops ticking as soon as a newer one starts.
+      const timer = setInterval(() => (runId.current === id ? sample() : clearInterval(timer)), 100)
       await new Promise((r) => setTimeout(r, LENGTHS[i]))
       clearInterval(timer)
       if (runId.current !== id) return
+      sample() // the final duration, not the last 100ms tick
       if (failAt === i) {
         setStatuses((s) => s.map((v, j) => (j === i ? 'failed' : j > i ? 'skipped' : v)))
         return
