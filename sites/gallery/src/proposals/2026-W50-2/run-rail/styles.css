@@ -1,0 +1,452 @@
+/* Run rail. Light flows down a rail into each step's lamp.
+   Values: card 16px radius around 8px-padded rows (inner rows 8px), press
+   0.96, ease-out cubic-bezier(0.23, 1, 0.32, 1). */
+
+.rr {
+  --rr-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --rr-lamp: 24px;
+  max-width: 440px;
+  margin: 0 auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rr-card {
+  position: relative;
+  border-radius: 20px;
+  padding: 4px;
+  background: linear-gradient(180deg, #171717, #111111);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 12px 32px -8px rgba(0, 0, 0, 0.6);
+}
+
+.rr-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 12px;
+}
+
+.rr-eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.rr-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.rr-chip {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: color 150ms ease-out, background-color 150ms ease-out;
+}
+
+.rr-chip.is-running {
+  color: oklch(0.86 0.09 250);
+  background: oklch(0.6 0.15 260 / 0.12);
+}
+
+.rr-chip.is-failed {
+  color: oklch(0.8 0.13 25);
+  background: oklch(0.6 0.18 25 / 0.14);
+}
+
+/* Inner surface: radius 16 = card 20 minus 4px padding. */
+.rr-body {
+  position: relative;
+  border-radius: 16px;
+  padding: 8px 0;
+  background: rgba(255, 255, 255, 0.015);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.rr-list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The rail: a dark groove, with the light as a scaled layer inside it. */
+.rr-rail {
+  position: absolute;
+  left: calc(16px + var(--rr-lamp) / 2 - 1px);
+  width: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rr-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 1px;
+  transform-origin: top;
+  background: linear-gradient(
+    180deg,
+    oklch(0.72 0.19 285),
+    oklch(0.74 0.16 255) 30%,
+    oklch(0.78 0.13 225) 55%,
+    oklch(0.82 0.14 195) 80%,
+    oklch(0.84 0.16 165)
+  );
+  box-shadow: 0 0 8px oklch(0.75 0.15 240 / 0.6);
+  transition: transform 700ms var(--rr-ease), filter 300ms ease-out;
+}
+
+.rr-fill.is-failed {
+  filter: saturate(0.35) brightness(0.75);
+}
+
+/* The bright head of the light, where it is pouring into a lamp. */
+.rr-head-glow {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, oklch(0.85 0.12 var(--rr-h) / 0.55), transparent);
+  transition: transform 700ms var(--rr-ease), opacity 300ms ease-out;
+  pointer-events: none;
+}
+
+.rr-head-glow.is-failed {
+  background: radial-gradient(closest-side, oklch(0.7 0.2 25 / 0.55), transparent);
+}
+
+.rr-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rr-lamp) 1fr auto;
+  align-items: start;
+  column-gap: 12px;
+  padding: 10px 16px;
+}
+
+/* Lamp */
+.rr-lamp {
+  position: relative;
+  width: var(--rr-lamp);
+  height: var(--rr-lamp);
+  display: grid;
+  place-items: center;
+  margin-top: -2px;
+}
+
+.rr-lamp-core {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1c1c1c;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  transition:
+    width 300ms var(--rr-ease),
+    height 300ms var(--rr-ease),
+    background-color 300ms ease-out,
+    box-shadow 300ms ease-out;
+}
+
+.rr-lamp-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.rr-check {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #0b0b0b;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rr-check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 300ms var(--rr-ease) 120ms;
+}
+
+.is-running .rr-lamp-core {
+  background: oklch(0.82 0.14 var(--rr-h));
+  box-shadow:
+    0 0 0 3px oklch(0.75 0.15 var(--rr-h) / 0.18),
+    0 0 14px oklch(0.75 0.17 var(--rr-h) / 0.7);
+}
+
+.is-running .rr-lamp-ring {
+  opacity: 1;
+}
+
+.is-done .rr-lamp-core,
+.is-failed .rr-lamp-core {
+  width: 18px;
+  height: 18px;
+  background: oklch(0.84 0.12 var(--rr-h));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 10px oklch(0.75 0.15 var(--rr-h) / 0.35);
+}
+
+.is-failed .rr-lamp-core {
+  background: oklch(0.7 0.19 25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 0 14px oklch(0.65 0.2 25 / 0.6);
+}
+
+.is-done .rr-check path,
+.is-failed .rr-check path {
+  stroke-dashoffset: 0;
+}
+
+/* Text */
+.rr-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rr-label {
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 200ms ease-out;
+}
+
+.is-running .rr-label,
+.is-done .rr-label,
+.is-failed .rr-label {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.is-done .rr-label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* The detail line opens under the running step: grid rows animate height. */
+.rr-detail-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 300ms var(--rr-ease), opacity 200ms ease-out;
+}
+
+.rr-detail {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.is-running .rr-detail-wrap,
+.is-failed .rr-detail-wrap {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.is-running .rr-detail-wrap {
+  padding-top: 2px;
+}
+
+.is-failed .rr-detail {
+  color: oklch(0.78 0.12 25);
+}
+
+.rr-time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.is-running .rr-time {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Motion that only runs when the user allows it. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-running .rr-lamp-ring {
+    background: conic-gradient(from 0deg, transparent 0 62%, oklch(0.85 0.12 var(--rr-h)) 92%, transparent 100%);
+    -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+    mask: radial-gradient(closest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+    animation: rr-spin 1.1s linear infinite;
+  }
+
+  .is-running .rr-lamp-core {
+    animation: rr-breathe 1.6s ease-in-out infinite;
+  }
+
+  .is-running .rr-label {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.92) 40%,
+      oklch(0.9 0.1 var(--rr-h)) 50%,
+      rgba(255, 255, 255, 0.92) 60%,
+      rgba(255, 255, 255, 0.92) 100%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: rr-sweep 2.2s linear infinite;
+  }
+
+  .is-failed .rr-lamp-core {
+    animation: rr-flash 600ms ease-out 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr-fill,
+  .rr-head-glow {
+    transition: opacity 200ms ease-out;
+  }
+
+  .rr-check path {
+    transition: none;
+  }
+
+  /* Without the turning hairline, a static ring still marks the running step. */
+  .is-running .rr-lamp-ring {
+    box-shadow: inset 0 0 0 1.5px oklch(0.85 0.12 var(--rr-h));
+  }
+}
+
+@keyframes rr-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes rr-breathe {
+  50% {
+    box-shadow:
+      0 0 0 5px oklch(0.75 0.15 var(--rr-h) / 0.1),
+      0 0 22px oklch(0.75 0.17 var(--rr-h) / 0.9);
+  }
+}
+
+@keyframes rr-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+
+@keyframes rr-flash {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.7 0.2 25 / 0.8), 0 0 28px oklch(0.65 0.22 25);
+  }
+  100% {
+    box-shadow:
+      0 0 0 10px oklch(0.7 0.2 25 / 0),
+      0 0 14px oklch(0.65 0.2 25 / 0.6);
+  }
+}
+
+/* Controls */
+.rr-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.rr-btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1a1a1a;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: scale 150ms ease-out, background-color 150ms ease-out;
+}
+
+.rr-btn-primary {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0b0b0b;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+}
+
+@media (hover: hover) {
+  .rr-btn:hover {
+    background: #202020;
+  }
+
+  .rr-btn-primary:hover {
+    background: #fff;
+  }
+}
+
+.rr-btn:not(:disabled):active {
+  scale: 0.96;
+}
+
+.rr-btn:focus-visible,
+.rr-toggle input:focus-visible {
+  outline: 2px solid oklch(0.8 0.12 250);
+  outline-offset: 2px;
+}
+
+.rr-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 4px 0 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.rr-toggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: oklch(0.7 0.19 25);
+}
+
+.rr-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
