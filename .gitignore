@@ -4,3 +4,4 @@ dist/
 *.log
 .superpowers/
 .playwright-mcp/
+.claude/worktrees/
