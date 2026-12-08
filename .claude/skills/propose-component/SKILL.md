@@ -18,6 +18,12 @@ Read in full, every round:
 - `docs/inspirations.md`. The prism picker described there is the bar every
   candidate is measured against.
 - `docs/ledger.md`: shipped, rejected (with reasons), saturated patterns.
+- `docs/taste.md`: what has landed with the owner and what has not. Every
+  candidate must pass its rules.
+- The competition: clone `https://github.com/Jakubantalik/Libraries.dev`
+  (`git clone --depth 1`, outside the repo) and read
+  `skills/libraries-dev/SKILL.md` and every file in its `references/`. Note
+  what each library covers so a candidate does not repeat it.
 - The four taste skills, as files: `.claude/skills/emil-design-eng/SKILL.md`,
   `better-ui/SKILL.md`, `better-motion/SKILL.md`,
   `better-accessibility/SKILL.md`. Read them; do not invoke them.
@@ -132,6 +138,10 @@ build. If the reply picks none, record every proposal as rejected (step 8),
 push the ledger to main through a small PR, and end the round. Keep the
 `proposals/<WEEK>` branch: it is the round's history.
 
+Then update `docs/taste.md` with what the reply teaches: a rule you can
+check a future candidate against, in the owner's words where you can.
+It ships in the same commit as the ledger rows.
+
 ## 8. Log the rejects, then build
 
 ```bash
@@ -141,7 +151,8 @@ git switch -c "component/<picked-slug>"     # from proposals/<WEEK>
 Add one row per unpicked proposal to the ledger's "Proposed and rejected"
 table: idea, week, today's date, and the owner's reason in their words, or
 "not picked" when none was given. Add any newly found saturated patterns.
-Commit: `docs(ledger): log <WEEK> proposals`.
+Commit: `docs(ledger): log <WEEK> proposals` (with the `docs/taste.md`
+update from step 7).
 
 Then run the `build-component` skill on this branch, passing the picked slug,
 the prototype path `sites/gallery/src/proposals/<WEEK>/<slug>/`, and the

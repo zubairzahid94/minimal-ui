@@ -6,8 +6,9 @@ teaching page in one gallery. One new component ships per week through the
 
 ## Before proposing or designing anything
 
-Read `docs/inspirations.md` (the bar) and `docs/ledger.md` (what shipped, what
-was rejected and why, which patterns are saturated). A proposal that repeats a
+Read `docs/inspirations.md` (the bar), `docs/ledger.md` (what shipped, what
+was rejected and why, which patterns are saturated) and `docs/taste.md` (what
+the owner's replies have taught about what lands). A proposal that repeats a
 rejected idea, or lands on a saturated pattern, is wasted work.
 
 ## Package rules
