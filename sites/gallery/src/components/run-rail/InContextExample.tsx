@@ -1,4 +1,4 @@
-import { RunRail, formatElapsed } from 'run-rail'
+import { RunRail, formatElapsed } from '@zubairzahid94/run-rail'
 import { DEPLOY_STEPS } from './steps'
 import { useDemoRun } from './useDemoRun'
 

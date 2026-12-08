@@ -1,6 +1,6 @@
 import { CodeBlock } from '../../shared/CodeBlock'
 
-const USAGE_CODE = `import { RunRail } from 'run-rail'
+const USAGE_CODE = `import { RunRail } from '@zubairzahid94/run-rail'
 
 <RunRail
   steps={[

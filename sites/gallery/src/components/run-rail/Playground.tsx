@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { RunRail } from 'run-rail'
+import { RunRail } from '@zubairzahid94/run-rail'
 import { CodeBlock } from '../../shared/CodeBlock'
 import { AGENT_STEPS } from './steps'
 import { useDemoRun } from './useDemoRun'

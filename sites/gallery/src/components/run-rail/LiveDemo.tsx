@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { RunRail, formatElapsed } from 'run-rail'
+import { RunRail, formatElapsed } from '@zubairzahid94/run-rail'
 import { AGENT_STEPS } from './steps'
 import { useDemoRun } from './useDemoRun'
 

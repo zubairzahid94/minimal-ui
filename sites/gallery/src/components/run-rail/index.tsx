@@ -17,7 +17,7 @@ export default function RunRailPage() {
       <Hero />
       <LiveDemo />
       <InContextExample />
-      <InstallSection pkg="run-rail" />
+      <InstallSection pkg="@zubairzahid94/run-rail" />
       <UsageSection />
       <Playground />
     </Page>

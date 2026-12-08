@@ -8,13 +8,13 @@ driven by your real run state; it never fakes progress.
 ## Installation
 
 ```bash
-npm install run-rail
+npm install @zubairzahid94/run-rail
 ```
 
 ## Usage
 
 ```tsx
-import { RunRail } from 'run-rail'
+import { RunRail } from '@zubairzahid94/run-rail'
 
 function AgentRun({ steps }: { steps: Step[] }) {
   return (
@@ -34,7 +34,7 @@ function AgentRun({ steps }: { steps: Step[] }) {
 A live elapsed time for the running step, from real timestamps:
 
 ```tsx
-import { RunRail, useRunTimer } from 'run-rail'
+import { RunRail, useRunTimer } from '@zubairzahid94/run-rail'
 
 // startedAt and endedAt from Date.now(): "2.4s", ticking while running
 const time = useRunTimer(step.startedAt, step.endedAt)
