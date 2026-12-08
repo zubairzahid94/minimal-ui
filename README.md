@@ -9,6 +9,7 @@ Small, single-purpose, real `npm install`-able React UI components, inspired by
 
 | Package | Description | Demo |
 |---|---|---|
+| [`limit-glow`](packages/limit-glow) | A text field whose border is the length meter; text past the limit spills out of the field | [minimalui.pages.dev/limit-glow](https://minimalui.pages.dev/limit-glow) |
 | [`hold-to-confirm`](packages/hold-to-confirm) | A press-and-hold confirmation button for destructive or high-stakes actions | [minimalui.pages.dev/hold-to-confirm](https://minimalui.pages.dev/hold-to-confirm) |
 
 Each package lives under `packages/<name>` and is published to npm standalone:
