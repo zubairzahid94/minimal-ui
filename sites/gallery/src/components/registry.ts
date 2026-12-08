@@ -20,6 +20,12 @@ export const COMPONENTS: ComponentEntry[] = [
     load: () => import('./run-rail'),
   },
   {
+    slug: 'limit-glow',
+    name: 'Limit glow',
+    description: 'A text field whose border is the length meter. The text past the limit spills out of the field.',
+    load: () => import('./limit-glow'),
+  },
+  {
     slug: 'hold-to-confirm',
     name: 'Hold to confirm',
     description: 'A press-and-hold button for destructive actions. Hard to trigger by accident.',
