@@ -8,6 +8,7 @@ proposal round ends or a component ships.
 
 | Package | Version at ship | Date | Why it was a real gap |
 |---|---|---|---|
+| [`sync-switch`](../packages/sync-switch) | 0.1.0 | 2026-12-16 | Every settings toggle writes to a server, yet kit switches have no pending or failed state and useOptimistic has no UI; nothing shows a control's own round trip or its rollback. |
 | [`limit-glow`](../packages/limit-glow) | 0.1.0 | 2026-12-08 | Every limited field (posts, prompts, SMS, meta descriptions) needs a length cue; kits add a separate counter, none makes the field's own border the meter or moves the overflowing text out of the field. |
 | [`@zubairzahid94/run-rail`](../packages/run-rail) | 0.1.0 | 2026-12-08 | Multi-step runs (agents, deploys, imports) are everywhere, yet Libraries.dev covers only single waiting states and the kits ship plain step lists; nothing shows progress as light moving between steps. |
 | [`hold-to-confirm`](../packages/hold-to-confirm) | 0.1.0 | 2026-08-26 | Press-and-hold confirmation for destructive actions is a common product need, yet none of the big free kits ships it as a headline component. |

@@ -14,6 +14,12 @@ export interface ComponentEntry {
 // Newest first. build-component appends an entry here for every shipped package.
 export const COMPONENTS: ComponentEntry[] = [
   {
+    slug: 'sync-switch',
+    name: 'Sync switch',
+    description: 'A switch that shows its save request. Light runs behind the thumb until the server confirms or the change rolls back.',
+    load: () => import('./sync-switch'),
+  },
+  {
     slug: 'run-rail',
     name: 'Run rail',
     description: 'A step list for agent runs, deploys and imports. Light flows from step to step as each one finishes.',
