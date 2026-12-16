@@ -33,6 +33,9 @@ addresses the reason.
 | Live link: realtime connection pill that pulses with real messages, shows reconnect backoff as an arc and holds offline edits as dots | 2026-W51-2 | 2026-12-16 | Owner: "none of this is functional or usuable, drop these try another round" |
 | Recharge button: resend-code button that refills over its cooldown and answers an early press with the time left | 2026-W51-2 | 2026-12-16 | Owner: "none of this is functional or usuable, drop these try another round" |
 | Vote button: optimistic upvote whose light rises while the vote saves, latches, or rolls the count back | 2026-W51-2 | 2026-12-16 | Owner: "none of this is functional or usuable, drop these try another round" |
+| Rewind: text field with a scrubber that drags back through its real edit history, then restores a version | 2026-W51-3 | 2026-12-16 | Owner: "niether looks impressive nor usefull" |
+| Ink field: signature input whose stroke thins and swells with pen speed, exports a PNG, with a typed fallback | 2026-W51-3 | 2026-12-16 | Owner: "niether looks impressive nor usefull" |
+| Lasso select: drag a box or hold and slide to select across a photo grid, with delete and undo | 2026-W51-3 | 2026-12-16 | Owner: "niether looks impressive nor usefull" |
 
 ## Saturated patterns to avoid
 
@@ -62,6 +65,15 @@ gap analysis in
   Attachment, assistant-ui). Found in 2026-W51-2.
 - Countdown "Resend code" buttons (shadcn.io, 21st.dev). Found in
   2026-W51-2.
+- Swipe actions on list rows (Motion's shadcn registry, several on
+  21st.dev). Found in 2026-W51-3.
+- Avatar and image croppers with pinch and pan (shadcn.io, react-easy-crop).
+  Found in 2026-W51-3.
+- Tag and recipient chip inputs (Emblor, shadcn.io). Found in 2026-W51-3.
+- Focal-point pickers with live crop previews (Kokonut UI). Found in
+  2026-W51-3.
+- Figma-style scrub number inputs and voice-note waveform players (many on
+  21st.dev). Found in 2026-W51-3.
 
 Add a pattern here when a proposal round's web search finds it already
 covered by a free kit.

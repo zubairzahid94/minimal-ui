@@ -57,6 +57,15 @@ not stack contradictions.
   browser (real input, real output, no "simulate failure" toggles needed to
   see the point), and would a developer install it instead of building
   that control themselves?
+- **Functional but plain.** 2026-W51-3: Rewind (text history scrubber),
+  Ink field (signature pad) and Lasso select (grid multi-select) all worked
+  for real and were rejected: "niether looks impressive nor usefull". Doing
+  a real job is not enough on its own, and a commodity control with tidy
+  styling is not impressive. Together with 2026-W51-2, the rule is that a
+  candidate needs both halves at once: a control people need every day,
+  and a light or motion idea that makes someone stop and look, at the level
+  of Run rail and Sync switch. Check both before building; if either half
+  is weak, cut it.
 - **Flat SVG fills and default grays.** One-pixel strokes on `#1a1a1a`
   with no light, depth or material read as a wireframe.
 
