@@ -47,6 +47,16 @@ not stack contradictions.
 - **New controls nobody asked for.** Reinventing a time picker or a
   segmented control makes users learn something. Prefer an effect that
   makes a control people already use say more.
+- **Status decoration on top of a simulated backend.** 2026-W51-2: Live
+  link (connection pill), Recharge button (resend cooldown) and Vote button
+  (optimistic upvote) were all rejected: "none of this is functional or
+  usuable". Each showed a state that only existed because the demo faked a
+  server, and none of them let the person get a real task done. Sync switch
+  landed because it is a control you operate; these were indicators you
+  watch. Check: does the prototype do its real job end to end in the
+  browser (real input, real output, no "simulate failure" toggles needed to
+  see the point), and would a developer install it instead of building
+  that control themselves?
 - **Flat SVG fills and default grays.** One-pixel strokes on `#1a1a1a`
   with no light, depth or material read as a wireframe.
 
