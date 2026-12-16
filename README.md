@@ -10,6 +10,7 @@ Small, single-purpose, real `npm install`-able React UI components, inspired by
 | Package | Description | Demo |
 |---|---|---|
 | [`limit-glow`](packages/limit-glow) | A text field whose border is the length meter; text past the limit spills out of the field | [minimalui.pages.dev/limit-glow](https://minimalui.pages.dev/limit-glow) |
+| [`sync-switch`](packages/sync-switch) | A switch that shows its save request: light runs behind the thumb until the change is confirmed or rolled back | [minimalui.pages.dev/sync-switch](https://minimalui.pages.dev/sync-switch) |
 | [`@zubairzahid94/run-rail`](packages/run-rail) | A step list for long runs where light flows from step to step as each finishes | [minimalui.pages.dev/run-rail](https://minimalui.pages.dev/run-rail) |
 | [`hold-to-confirm`](packages/hold-to-confirm) | A press-and-hold confirmation button for destructive or high-stakes actions | [minimalui.pages.dev/hold-to-confirm](https://minimalui.pages.dev/hold-to-confirm) |
 

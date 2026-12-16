@@ -14,7 +14,8 @@
     "hold-to-confirm": "*",
     "limit-glow": "*",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "sync-switch": "*"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
