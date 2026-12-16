@@ -27,6 +27,14 @@ not stack contradictions.
   hairline borders at `rgba(255, 255, 255, 0.07)`, an inset top highlight,
   a two-layer shadow, press `0.96`, the `0.25` / `4px` icon cross-fade,
   mono tabular readouts. A surface without these reads as cheap.
+- **A control's own round trip, shown on the control.** Picked in 2026-W51:
+  Sync switch, a plain settings switch whose light shows the save request
+  in flight, the confirm and the rollback. Over a live-data highlight
+  (Afterglow) and a dirty-form indicator (Change light), the owner chose
+  the one that keeps a familiar control and adds the state every app has
+  but never draws (pending, saved, failed). The owner's reply was just
+  "implement sync switch and pr". Check: does the candidate keep a control
+  people already know and make its server state visible?
 - **The owner tests on a phone.** Every prototype works by touch, at 390px,
   with no horizontal scroll.
 

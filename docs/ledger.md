@@ -27,6 +27,8 @@ addresses the reason.
 | Geared clock time picker: minute hand drives the hour hand through one gear train, day and night disc sets AM or PM | 2026-W50 | 2026-12-08 | Owner: "the component looks very cheap, and are not useful. Nobody's gonna use them as well, and doesn't impress me." Asked for polish from the UI skills and pointed at vibrant.design. |
 | Gated shifter: segmented control as a gear lever whose slot doglegs before the risky option | 2026-W50 | 2026-12-08 | Owner: "the component looks very cheap, and are not useful. Nobody's gonna use them as well, and doesn't impress me." Asked for polish from the UI skills and pointed at vibrant.design. |
 | Secret glass: secret field under frosted glass that wipes clear from the tap point and regrows as the auto-hide countdown | 2026-W50-2 | 2026-12-08 | not picked (the owner picked Run rail and Limit glow from this round) |
+| Afterglow: changed values in a live table flash white-hot and cool like phosphor, so brightness reads as age | 2026-W51 | 2026-12-16 | not picked (the owner picked Sync switch) |
+| Change light: edited fields light their gutter and send a spark into a Save button with one socket per field | 2026-W51 | 2026-12-16 | not picked (the owner picked Sync switch) |
 
 ## Saturated patterns to avoid
 
@@ -50,6 +52,8 @@ gap analysis in
   Edit). Found in 2026-W50-2.
 - Streaming-text word fades and tinted carets (assistant-ui, Streamdown).
   Found in 2026-W50-2.
+- Floating "unsaved changes" save bars with Save and Reset (21st.dev,
+  several). Found in 2026-W51.
 
 Add a pattern here when a proposal round's web search finds it already
 covered by a free kit.
