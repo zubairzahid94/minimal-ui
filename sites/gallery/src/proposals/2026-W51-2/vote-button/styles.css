@@ -1,0 +1,357 @@
+/* Vote button. Light rises from the base into the arrow while the vote is
+   out; it latches when saved and drains back when it fails.
+   Values: card 20px radius, 4px inset list (16px); vote button 12px radius;
+   press 0.96; text swap 4px; ease-out cubic-bezier(0.23, 1, 0.32, 1). */
+
+.vb {
+  --vb-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --vb-h: 285;
+  max-width: 460px;
+  margin: 0 auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vb-card {
+  border-radius: 20px;
+  padding: 4px;
+  background: linear-gradient(180deg, #171717, #111111);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 12px 32px -8px rgba(0, 0, 0, 0.6);
+}
+
+.vb-head {
+  padding: 16px 16px 12px;
+}
+
+.vb-eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.vb-heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.vb-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.015);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.vb-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+.vb-row + .vb-row {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* The vote button */
+.vb-btn {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 48px;
+  height: 56px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: #1c1c1c;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  isolation: isolate;
+  transition: scale 150ms ease-out, box-shadow 200ms ease-out;
+}
+
+.vb-btn:not(:disabled):active,
+.vb-retry:not(:disabled):active {
+  scale: 0.96;
+}
+
+.vb-btn:focus-visible,
+.vb-retry:focus-visible,
+.vb-check input:focus-visible {
+  outline: 2px solid oklch(0.8 0.12 250);
+  outline-offset: 2px;
+}
+
+/* The light, rising from the base. --vb-f is 0 to 1. */
+.vb-light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, oklch(0.6 0.16 calc(var(--vb-h) - 10)), oklch(0.8 0.15 var(--vb-h)));
+  clip-path: inset(calc((1 - var(--vb-f)) * 100%) 0 0 0);
+}
+
+/* Bright surface on the rising light. */
+.vb-light::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc((1 - var(--vb-f)) * 100%);
+  height: 10px;
+  background: linear-gradient(180deg, oklch(0.97 0.06 var(--vb-h) / 0.9), transparent);
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.is-pending .vb-light::after {
+  opacity: 1;
+}
+
+.vb-btn.is-settling .vb-light {
+  transition: clip-path 260ms var(--vb-ease);
+}
+
+.vb-arrow {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transition: fill 200ms ease-out, color 200ms ease-out;
+}
+
+.vb-count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.vb-btn.is-voted {
+  color: #120a24;
+  box-shadow: inset 0 0 0 1px oklch(0.85 0.12 var(--vb-h) / 0.4);
+}
+
+.is-pending .vb-btn.is-voted {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.vb-btn.is-voted:not(.is-pending) .vb-arrow,
+.is-saved .vb-btn.is-voted .vb-arrow,
+.is-idle .vb-btn.is-voted .vb-arrow {
+  fill: currentColor;
+}
+
+.vb-latch,
+.vb-flash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Text */
+.vb-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+}
+
+.vb-title {
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.vb-meta {
+  font-size: 13px;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.vb-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.is-saved .vb-status {
+  color: oklch(0.86 0.1 var(--vb-h));
+}
+
+.is-failed .vb-status {
+  color: oklch(0.8 0.12 25);
+}
+
+.vb-retry {
+  position: relative;
+  height: 24px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  transition: scale 150ms ease-out, background-color 150ms ease-out;
+}
+
+.vb-retry::before {
+  content: '';
+  position: absolute;
+  inset: -8px -4px;
+}
+
+@media (hover: hover) {
+  .vb-btn:not(.is-voted):hover {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .vb-retry:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vb-count[data-source='self'] {
+    animation: vb-swap 200ms var(--vb-ease);
+  }
+
+  .vb-count[data-source='remote'] {
+    animation: vb-remote 900ms ease-out;
+  }
+
+  .vb-latch {
+    animation: vb-latch 600ms var(--vb-ease);
+  }
+
+  .vb-flash {
+    animation: vb-flash 700ms ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vb-btn.is-settling .vb-light {
+    transition: none;
+  }
+
+  .vb-light::after {
+    display: none;
+  }
+
+  .vb-count[data-source='remote'] {
+    animation: vb-remote 900ms ease-out;
+  }
+
+  .vb-flash {
+    animation: vb-fade 700ms ease-out;
+  }
+}
+
+@keyframes vb-swap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+    filter: blur(2px);
+  }
+}
+
+@keyframes vb-remote {
+  0% {
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  }
+}
+
+@keyframes vb-latch {
+  0% {
+    opacity: 1;
+    box-shadow: inset 0 0 0 0 oklch(0.95 0.08 var(--vb-h) / 0.9), 0 0 20px oklch(0.8 0.15 var(--vb-h));
+  }
+  100% {
+    opacity: 1;
+    box-shadow: inset 0 0 0 6px oklch(0.95 0.08 var(--vb-h) / 0), 0 0 20px oklch(0.8 0.15 var(--vb-h) / 0);
+  }
+}
+
+@keyframes vb-flash {
+  0% {
+    opacity: 1;
+    background: oklch(0.68 0.2 25 / 0.85);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes vb-fade {
+  0% {
+    opacity: 0.8;
+    background: oklch(0.68 0.2 25 / 0.7);
+  }
+}
+
+/* Demo controls */
+.vb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 16px;
+}
+
+.vb-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.vb-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: oklch(0.7 0.19 25);
+}
+
+.vb-hint {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.vb-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

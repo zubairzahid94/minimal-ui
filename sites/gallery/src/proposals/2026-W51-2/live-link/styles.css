@@ -1,0 +1,462 @@
+/* Live link. The connection pill pulses with real messages, shows backoff
+   as an arc and holds queued edits as dots.
+   Values: card 20px radius, 4px inset page (16px); pill 32px tall, radius
+   16; press 0.96; ease-out cubic-bezier(0.23, 1, 0.32, 1). */
+
+.ll {
+  --ll-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ll-green: oklch(0.8 0.16 155);
+  --ll-amber: oklch(0.82 0.15 75);
+  max-width: 460px;
+  margin: 0 auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ll-card {
+  border-radius: 20px;
+  padding: 4px;
+  background: linear-gradient(180deg, #171717, #111111);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 12px 32px -8px rgba(0, 0, 0, 0.6);
+}
+
+.ll-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 4px 14px;
+}
+
+.ll-doc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ll-doc-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #2a2a2a, #1e1e1e);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.ll-eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.ll-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.94);
+  white-space: nowrap;
+}
+
+.ll-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ll-faces {
+  display: flex;
+}
+
+.ll-faces span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: -6px;
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 600;
+  color: oklch(0.95 0.03 var(--ll-f));
+  background: oklch(0.45 0.1 var(--ll-f));
+  box-shadow: 0 0 0 2px #151515;
+}
+
+@media (max-width: 420px) {
+  .ll-faces {
+    display: none;
+  }
+}
+
+/* The pill */
+.ll-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px 0 10px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: scale 150ms ease-out, background-color 200ms ease-out, box-shadow 200ms ease-out, color 200ms ease-out;
+}
+
+/* 44px hit area on a 32px pill. */
+.ll-pill::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+
+.ll-pill:not(:disabled):active,
+.ll-btn:not(:disabled):active {
+  scale: 0.96;
+}
+
+.ll-pill:focus-visible,
+.ll-btn:focus-visible,
+.ll-check input:focus-visible {
+  outline: 2px solid oklch(0.8 0.12 250);
+  outline-offset: 2px;
+}
+
+.ll-pill[data-link='connected'],
+.ll-pill[data-link='restored'] {
+  --ll-c: var(--ll-green);
+}
+
+.ll-pill[data-link='reconnecting'] {
+  --ll-c: var(--ll-amber);
+  color: oklch(0.9 0.07 75);
+  background: oklch(0.6 0.12 75 / 0.1);
+  box-shadow: inset 0 0 0 1px oklch(0.8 0.14 75 / 0.25);
+}
+
+.ll-pill[data-link='offline'] {
+  --ll-c: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ll-pill[data-link='restored'] {
+  background: oklch(0.6 0.14 155 / 0.16);
+  box-shadow: inset 0 0 0 1px oklch(0.8 0.15 155 / 0.35), 0 0 18px -4px oklch(0.7 0.16 155 / 0.6);
+}
+
+/* Lamp: a core, with a backoff arc around it while reconnecting. */
+.ll-lamp {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+}
+
+.ll-core {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ll-c);
+  box-shadow: 0 0 8px var(--ll-c);
+}
+
+.ll-pill[data-link='offline'] .ll-core {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ll-c);
+}
+
+.ll-arc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  background: conic-gradient(var(--ll-amber) calc(var(--ll-p) * 360deg), oklch(0.8 0.14 75 / 0.18) 0);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  transition: opacity 200ms ease-out;
+}
+
+.ll-pill[data-link='reconnecting'] .ll-arc {
+  opacity: 1;
+}
+
+.ll-pill[data-link='reconnecting'] .ll-core {
+  width: 6px;
+  height: 6px;
+  box-shadow: none;
+}
+
+/* Queued edits */
+.ll-queue {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ll-queue i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: oklch(0.85 0.1 250);
+  box-shadow: 0 0 6px oklch(0.75 0.14 250 / 0.8);
+}
+
+.ll-queue b {
+  font-weight: 500;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* A message passing: light along the pill's bottom edge. */
+.ll-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(60% 100% at 50% 100%, oklch(0.85 0.14 155 / 0.35), transparent 70%),
+    linear-gradient(90deg, transparent, oklch(0.9 0.12 155) 50%, transparent) bottom / 100% 1px no-repeat;
+}
+
+.ll-hint-line {
+  min-height: 18px;
+  margin: 0;
+  padding: 0 16px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: oklch(0.85 0.08 75);
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.ll-hint-line.is-shown {
+  opacity: 1;
+}
+
+.ll-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 300ms var(--ll-ease), opacity 200ms ease-out;
+}
+
+.ll-details.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.ll-details-inner {
+  overflow: hidden;
+}
+
+.ll-details dl {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin: 0;
+  padding: 0 16px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ll-details dt {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.ll-details dd {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Document body under the bar. Inner radius 16 = card 20 minus 4. */
+.ll-page {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.015);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.ll-page i {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@media (hover: hover) {
+  .ll-pill:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .ll-btn:not(:disabled):hover {
+    background: #202020;
+  }
+
+  .ll-btn-primary:not(:disabled):hover {
+    background: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ll-pill[data-link='connected'] .ll-core {
+    animation: ll-ping 700ms var(--ll-ease);
+  }
+
+  .ll-sweep {
+    animation: ll-sweep 700ms var(--ll-ease);
+  }
+
+  .ll-queue i {
+    animation: ll-drop 300ms var(--ll-ease);
+  }
+
+  .ll-queue.is-flushing i {
+    animation: ll-flush 400ms var(--ll-ease) both;
+    animation-delay: calc(var(--ll-i) * 60ms);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ll-details {
+    transition: opacity 200ms ease-out;
+  }
+
+  .ll-pill[data-link='connected'] .ll-core {
+    animation: ll-blink 500ms ease-out;
+  }
+
+  .ll-queue.is-flushing i {
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+  }
+}
+
+@keyframes ll-ping {
+  0% {
+    box-shadow: 0 0 0 0 oklch(0.85 0.15 155 / 0.8), 0 0 12px var(--ll-c);
+  }
+  100% {
+    box-shadow: 0 0 0 6px oklch(0.85 0.15 155 / 0), 0 0 8px var(--ll-c);
+  }
+}
+
+@keyframes ll-blink {
+  0% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes ll-sweep {
+  0% {
+    opacity: 1;
+    transform: translateX(-60%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(60%);
+  }
+}
+
+@keyframes ll-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.6);
+  }
+}
+
+@keyframes ll-flush {
+  to {
+    opacity: 0;
+    transform: translateX(14px) scale(0.6);
+  }
+}
+
+/* Demo controls */
+.ll-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.ll-btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1a1a1a;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: scale 150ms ease-out, background-color 150ms ease-out, opacity 150ms ease-out;
+}
+
+.ll-btn:disabled {
+  opacity: 0.45;
+}
+
+.ll-btn-primary {
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0b0b0b;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+}
+
+.ll-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 4px 0 8px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.ll-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: oklch(0.7 0.19 25);
+}
+
+.ll-hint {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.ll-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
