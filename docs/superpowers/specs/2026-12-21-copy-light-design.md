@@ -92,7 +92,7 @@ puts a fixed run of dots in the middle, so the field length leaks nothing.
   succeeds, so it never claims a copy that did not happen.
 - **Sweep.** A 24px beam travels the value box (single line, 380ms) or a
   12px beam travels down the lines (block, 360ms plus 24ms per line, capped
-  at 640ms), on `cubic-bezier(0.45, 0, 0.25, 1)`. Behind it a duplicate
+  at 640ms), on a sine in-out. One frame clock drives the beam, the lit edge and the slide together. Behind it a duplicate
   text layer in the light colour with a two-step glow is revealed by
   `clip-path: inset()`, then fades out over 900ms (the afterglow). Copy is
   frequent, so the sweep stays under 650ms and nothing loops.
@@ -135,7 +135,7 @@ puts a fixed run of dots in the middle, so the field length leaks nothing.
 
 ```
 packages/copy-light/
-  src/index.ts, src/CopyLight.tsx, src/useClipboard.ts, src/maskValue.ts,
+  src/index.ts, src/CopyLight.tsx, src/clipboard.ts, src/maskValue.ts,
   src/usePrefersReducedMotion.ts, src/styles.ts
   dev/ (App, index.html, main, vite.config)
   package.json, tsconfig.json, README.md, LICENSE

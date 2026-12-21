@@ -1,0 +1,154 @@
+/* copy-light page: the card chrome around the fields. The field's own styles
+ * ship inside the package. Concentric radii: card 21 = list 16 + 4px padding
+ * + 1px transparent border (kept so cards keep an edge in forced colours). */
+
+.clp-demo {
+  max-width: 440px;
+  margin-bottom: 56px;
+}
+
+.clp-card {
+  border: 1px solid transparent;
+  border-radius: 21px;
+  padding: 4px;
+  background: linear-gradient(180deg, #171717, #111111);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 12px 32px -8px rgba(0, 0, 0, 0.6);
+}
+
+.clp-head {
+  padding: 16px 16px 12px;
+}
+
+.clp-eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.clp-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.clp-list {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.015);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.clp-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 12px;
+}
+
+.clp-row + .clp-row {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.clp-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.clp-hint {
+  margin: 12px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+/* In context: recovery codes on a light account page. */
+.clp-light {
+  max-width: 440px;
+  margin-bottom: 56px;
+  border: 1px solid transparent;
+  border-radius: 21px;
+  padding: 4px 16px 16px;
+  background: #fafafa;
+  color: #111;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 12px 32px -8px rgba(0, 0, 0, 0.5);
+}
+
+.clp-light-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0 4px;
+}
+
+.clp-light-head b {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.clp-light-head span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.clp-light-copy {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.62);
+}
+
+.clp-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.clp-note code {
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* Playground preview */
+.clp-play {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 440px;
+  margin: 12px 0 20px;
+  padding: 20px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+}
+
+.clp-play.is-light {
+  background: #fafafa;
+  color: #111;
+}
+
+.clp-play-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.clp-play.is-light .clp-play-count {
+  color: rgba(0, 0, 0, 0.6);
+}

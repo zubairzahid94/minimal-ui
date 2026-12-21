@@ -14,6 +14,12 @@ export interface ComponentEntry {
 // Newest first. build-component appends an entry here for every shipped package.
 export const COMPONENTS: ComponentEntry[] = [
   {
+    slug: 'copy-light',
+    name: 'Copy light',
+    description: 'A copy button that shows exactly what it copied. A beam reads the value, hidden tail and masked middle included.',
+    load: () => import('./copy-light'),
+  },
+  {
     slug: 'sync-switch',
     name: 'Sync switch',
     description: 'A switch that shows its save request. Light runs behind the thumb until the server confirms or the change rolls back.',
