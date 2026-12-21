@@ -35,6 +35,18 @@ not stack contradictions.
   but never draws (pending, saved, failed). The owner's reply was just
   "implement sync switch and pr". Check: does the candidate keep a control
   people already know and make its server state visible?
+- **A real job done end to end in the browser, with light that shows
+  where.** Picked in 2026-W52: Guide light (Submit sends a spark up a rail
+  to the first field that fails real client validation) and Copy light (a
+  beam reads exactly what a real clipboard write took, hidden tail and
+  masked middle included). Both work with no simulated server, and in both
+  the light answers a question people actually have ("why did Submit do
+  nothing", "did it copy all of it"). Sync slider, a sibling of the shipped
+  Sync switch that needs a fake server to make its point, was passed over,
+  though the owner's first reply was "1 and 2" before correcting it to
+  "1 and 3", so it was close. Check: does the light answer a question the
+  user would otherwise have to verify by hand, and does the demo prove it
+  with no fake backend?
 - **The owner tests on a phone.** Every prototype works by touch, at 390px,
   with no horizontal scroll.
 

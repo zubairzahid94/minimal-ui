@@ -30,6 +30,7 @@ addresses the reason.
 | Secret glass: secret field under frosted glass that wipes clear from the tap point and regrows as the auto-hide countdown | 2026-W50-2 | 2026-12-08 | not picked (the owner picked Run rail and Limit glow from this round) |
 | Afterglow: changed values in a live table flash white-hot and cool like phosphor, so brightness reads as age | 2026-W51 | 2026-12-16 | not picked (the owner picked Sync switch) |
 | Change light: edited fields light their gutter and send a spark into a Save button with one socket per field | 2026-W51 | 2026-12-16 | not picked (the owner picked Sync switch) |
+| Sync slider: settings slider whose lit track is the saved value, light pours toward the thumb while saving and drains back when the server refuses | 2026-W52 | 2026-12-21 | not picked (the owner picked Guide light and Copy light; first replied "1 and 2", then corrected it to "1 and 3") |
 
 ## Saturated patterns to avoid
 
@@ -55,6 +56,14 @@ gap analysis in
   Found in 2026-W50-2.
 - Floating "unsaved changes" save bars with Save and Reset (21st.dev,
   several). Found in 2026-W51.
+- Pull-to-refresh with an elastic ring or drawn indicator (several on
+  21st.dev: Pull refresh, Pull To Refresh, Hand Pull Refresh). Found in
+  2026-W52.
+- Undo toasts with a draining countdown, including rows that collapse into
+  the toast (21st.dev Held Undo Toast, Undo Pill, Undoable Action). Found in
+  2026-W52.
+- Find-in-text search highlighting (shadcn.io Search Highlight Text, Plate
+  Find). Found in 2026-W52.
 
 Add a pattern here when a proposal round's web search finds it already
 covered by a free kit.
