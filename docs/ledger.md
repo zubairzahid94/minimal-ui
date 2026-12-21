@@ -8,6 +8,7 @@ proposal round ends or a component ships.
 
 | Package | Version at ship | Date | Why it was a real gap |
 |---|---|---|---|
+| [`guide-light`](../packages/guide-light) | 0.1.0 | 2026-12-21 | Every form has a Submit that can fail, yet libraries only jump focus to the first error and kits shake or tint it; nothing draws the path from the button you pressed to the field that stopped it. |
 | [`copy-light`](../packages/copy-light) | 0.1.0 | 2026-12-21 | Every product hands people values to paste (API keys, invite links, install commands), yet kit copy buttons only morph an icon; none shows the extent of what went to the clipboard, so people paste into a scratch field to check. |
 | [`sync-switch`](../packages/sync-switch) | 0.1.0 | 2026-12-16 | Every settings toggle writes to a server, yet kit switches have no pending or failed state and useOptimistic has no UI; nothing shows a control's own round trip or its rollback. |
 | [`limit-glow`](../packages/limit-glow) | 0.1.0 | 2026-12-08 | Every limited field (posts, prompts, SMS, meta descriptions) needs a length cue; kits add a separate counter, none makes the field's own border the meter or moves the overflowing text out of the field. |

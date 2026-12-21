@@ -12,6 +12,7 @@
   "dependencies": {
     "@zubairzahid94/run-rail": "*",
     "copy-light": "*",
+    "guide-light": "*",
     "hold-to-confirm": "*",
     "limit-glow": "*",
     "react": "^18.3.1",
