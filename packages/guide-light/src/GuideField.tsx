@@ -60,16 +60,46 @@ export const GuideField = forwardRef<HTMLDivElement, GuideFieldProps>(function G
   const text = invalid ? status?.message ?? '' : ''
   const shown = showMessage && invalid && text !== ''
 
-  // Mirror the state onto the control, which owns the accessible name.
+  // The control that carries the aria-invalid this field set, if any. Only
+  // that attribute is ever removed, so an app's own aria-invalid survives.
+  const owned = useRef<Element | null>(null)
+  useIsoLayoutEffect(
+    () => () => {
+      owned.current?.removeAttribute('aria-invalid')
+      owned.current = null
+    },
+    [],
+  )
+
+  // Mirror the state onto the control, which owns the accessible name. Read
+  // the committed DOM here, so a swapped child control is the one marked.
+  const rendered = useRef({ invalid, text })
+  rendered.current = { invalid, text }
   useIsoLayoutEffect(() => {
-    const control = status?.control
-    if (!control) return
-    if (invalid) control.setAttribute('aria-invalid', 'true')
-    else control.removeAttribute('aria-invalid')
-    const ids = (control.getAttribute('aria-describedby') ?? '').split(/\s+/).filter((x) => x && x !== messageId)
-    if (shown) ids.push(messageId)
-    if (ids.length) control.setAttribute('aria-describedby', ids.join(' '))
-    else control.removeAttribute('aria-describedby')
+    const fresh = entry.current.el ? readStatus(entry.current) : null
+    const control = fresh?.control ?? null
+    const isInvalid = ctx.attempted && !!fresh?.invalid
+    const freshText = isInvalid ? fresh?.message ?? '' : ''
+    const isShown = showMessage && isInvalid && freshText !== ''
+    if (owned.current && owned.current !== control) {
+      owned.current.removeAttribute('aria-invalid')
+      owned.current = null
+    }
+    if (control) {
+      if (isInvalid) {
+        control.setAttribute('aria-invalid', 'true')
+        owned.current = control
+      } else if (owned.current === control) {
+        control.removeAttribute('aria-invalid')
+        owned.current = null
+      }
+      const ids = (control.getAttribute('aria-describedby') ?? '').split(/\s+/).filter((x) => x && x !== messageId)
+      if (isShown) ids.push(messageId)
+      if (ids.length) control.setAttribute('aria-describedby', ids.join(' '))
+      else control.removeAttribute('aria-describedby')
+    }
+    // The render read an older control: re-render with what is there now.
+    if (isInvalid !== rendered.current.invalid || freshText !== rendered.current.text) notify()
   })
 
   return (

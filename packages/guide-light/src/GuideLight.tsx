@@ -87,6 +87,9 @@ export const GuideLight = forwardRef<HTMLFormElement, GuideLightProps>(function 
   const frame = useRef(0)
   const timer = useRef(0)
   const announceFrame = useRef(0)
+  const measureFrame = useRef(0)
+  // Settles the flight in progress, so an interrupted Submit never hangs.
+  const pending = useRef<((arrived: boolean) => void) | null>(null)
 
   const [version, setVersion] = useState(0)
   const [tick, setTick] = useState(0)
@@ -141,8 +144,10 @@ export const GuideLight = forwardRef<HTMLFormElement, GuideLightProps>(function 
   }
 
   const fields = ordered()
-  const required = fields.filter((f) => f.status.required)
-  const passing = required.filter((f) => !f.status.invalid).length
+  // Counted: every required field, plus any optional one that fails right now,
+  // so the count never reads complete while Submit would still stop.
+  const counted = fields.filter((f) => f.status.required || f.status.invalid)
+  const passing = counted.filter((f) => !f.status.invalid).length
   const targetStatus = target ? fields.find((f) => f.id === target)?.status : undefined
 
   const measure = useCallback(() => {
@@ -171,20 +176,33 @@ export const GuideLight = forwardRef<HTMLFormElement, GuideLightProps>(function 
     setGeo((prev) => (sameGeo(prev, next) ? prev : next))
   }, [ordered, target])
 
-  // Measure after every commit: fields, messages and the button may have moved.
+  // One measurement per frame at most, however many commits or resizes ask.
+  const measureRef = useRef(measure)
+  measureRef.current = measure
+  const scheduleMeasure = useCallback(() => {
+    if (measureFrame.current) return
+    measureFrame.current = requestAnimationFrame(() => {
+      measureFrame.current = 0
+      measureRef.current()
+    })
+  }, [])
+
+  // Fields, messages and the button may have moved after a commit.
   useIsoLayoutEffect(() => {
-    measure()
+    scheduleMeasure()
   })
 
   useEffect(() => {
     const form = formRef.current
     if (!form) return
-    const ro = new ResizeObserver(() => measure())
+    const ro = new ResizeObserver(scheduleMeasure)
     ro.observe(form)
     const onEdit = () => setTick((t) => t + 1)
     // A native reset clears values after the event, so re-read on the next task.
     const onReset = () => {
       stopLight()
+      cancelAnimationFrame(announceFrame.current)
+      setMessage('')
       setAttempted(false)
       setTarget(null)
       setLit(null)
@@ -194,22 +212,25 @@ export const GuideLight = forwardRef<HTMLFormElement, GuideLightProps>(function 
     form.addEventListener('input', onEdit)
     form.addEventListener('change', onEdit)
     form.addEventListener('reset', onReset)
-    window.addEventListener('resize', measure)
+    window.addEventListener('resize', scheduleMeasure)
     return () => {
       ro.disconnect()
       form.removeEventListener('input', onEdit)
       form.removeEventListener('change', onEdit)
       form.removeEventListener('reset', onReset)
-      window.removeEventListener('resize', measure)
+      window.removeEventListener('resize', scheduleMeasure)
     }
-  }, [measure])
+  }, [scheduleMeasure])
 
   useEffect(
     () => () => {
       run.current++
       cancelAnimationFrame(frame.current)
       cancelAnimationFrame(announceFrame.current)
+      cancelAnimationFrame(measureFrame.current)
       clearTimeout(timer.current)
+      pending.current?.(false)
+      pending.current = null
     },
     [],
   )
@@ -218,6 +239,8 @@ export const GuideLight = forwardRef<HTMLFormElement, GuideLightProps>(function 
   const stopLight = () => {
     run.current++
     cancelAnimationFrame(frame.current)
+    pending.current?.(false)
+    pending.current = null
     for (const el of [sparkRef.current, trailRef.current]) {
       if (!el) continue
       el.getAnimations().forEach((a) => a.cancel())
@@ -235,7 +258,12 @@ export const GuideLight = forwardRef<HTMLFormElement, GuideLightProps>(function 
 
   /** Fly the spark between two live positions. Resolves true on arrival, false if interrupted. */
   const fly = (getFrom: () => number | null, getTo: () => number | null, tone: 'warn' | 'ok', onY?: (y: number) => void) =>
-    new Promise<boolean>((resolve) => {
+    new Promise<boolean>((settle) => {
+      const resolve = (arrived: boolean) => {
+        if (pending.current === resolve) pending.current = null
+        settle(arrived)
+      }
+      pending.current = resolve
       const spark = sparkRef.current
       const trail = trailRef.current
       const from0 = getFrom()
@@ -257,8 +285,7 @@ export const GuideLight = forwardRef<HTMLFormElement, GuideLightProps>(function 
         spark.style.opacity = String(Math.min(1, p / 0.08))
         spark.style.transform = `translate(-50%, ${y}px)`
         trail.style.opacity = '1'
-        trail.style.top = `${Math.min(from, y)}px`
-        trail.style.height = `${Math.abs(y - from)}px`
+        trail.style.transform = `translateY(${Math.min(from, y)}px) scaleY(${Math.abs(y - from)})`
         trail.dataset.dir = to < from ? 'up' : 'down'
         onY?.(y)
         if (p < 1) {
@@ -361,10 +388,10 @@ export const GuideLight = forwardRef<HTMLFormElement, GuideLightProps>(function 
   }
 
   const ctx = useMemo<GuideContextValue>(
-    () => ({ register, registerSubmit, attempted, target, tick, passing, total: required.length, done, notify }),
+    () => ({ register, registerSubmit, attempted, target, tick, passing, total: counted.length, done, notify }),
     // `version` and `tick` re-derive the counts from the registry.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [register, registerSubmit, notify, attempted, target, tick, passing, required.length, done, version],
+    [register, registerSubmit, notify, attempted, target, tick, passing, counted.length, done, version],
   )
 
   const railTop = geo.nodes[0]?.y ?? null

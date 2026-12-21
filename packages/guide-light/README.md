@@ -102,7 +102,8 @@ bubbles never cover the light):
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `count` | `boolean` | `true` | Show the mono count of required fields passing, such as `2/4` |
+| `count` | `boolean` | `true` | Show the mono count of fields passing, such as `2/4`: every required field, plus any optional field that currently fails |
+| `static` | `boolean` | `false` | Turn off the `0.96` press scale |
 | `className`, `style`, any `button` attribute | | | Applied to the `<button>`, along with the ref |
 
 `InvalidField`: `{ name, label, message, element }`.

@@ -97,7 +97,10 @@ import { GuideLight, GuideField, GuideSubmit } from 'guide-light'
 | `showMessage` | `boolean` | `true` | Render the message under the field |
 
 `GuideSubmit` (a `<button type="submit">`): `count` (`true`) shows the mono
-`passing/total` chip; every `button` attribute and the ref are forwarded.
+`passing/total` chip (required fields, plus any optional field that currently
+fails, so it never reads complete while Submit would stop); `static`
+(`false`) turns off the press scale; every `button` attribute and the ref are
+forwarded.
 
 ### Interaction and visual mechanics
 

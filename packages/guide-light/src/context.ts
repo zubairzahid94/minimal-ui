@@ -33,7 +33,7 @@ export interface GuideContextValue {
   target: string | null
   /** Bumps on every input or change in the form, so fields re-read validity. */
   tick: number
-  /** Required fields passing, and required fields in all. */
+  /** Fields passing, and fields counted: every required field plus any optional field that currently fails. */
   passing: number
   total: number
   done: boolean
@@ -74,9 +74,13 @@ export function readStatus(entry: FieldEntry): FieldStatus {
   const control = findControl(entry.el)
   let invalid: boolean
   let message: string
-  if (entry.error !== undefined) {
-    invalid = !!entry.error
-    message = entry.error ?? ''
+  if (typeof entry.error === 'string') {
+    // Any string fails, even an empty one; the person still gets a cue.
+    invalid = true
+    message = entry.error.trim() || 'Check this field.'
+  } else if (entry.error === null) {
+    invalid = false
+    message = ''
   } else if (control && control.willValidate) {
     invalid = !control.validity.valid
     message = invalid ? control.validationMessage : ''

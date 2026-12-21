@@ -2,14 +2,16 @@ import { forwardRef, useCallback, type ButtonHTMLAttributes, type ReactNode } fr
 import { useGuide } from './context'
 
 export interface GuideSubmitProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> {
-  /** Show the mono count of required fields passing, such as `2/4`. */
+  /** Show the mono count of fields passing, such as `2/4`: required ones, plus any optional one that fails. */
   count?: boolean
+  /** Turn off the press scale, for a surface where the motion would distract. */
+  static?: boolean
   children?: ReactNode
 }
 
 /** The form's submit button, where the light starts and ends. */
 export const GuideSubmit = forwardRef<HTMLButtonElement, GuideSubmitProps>(function GuideSubmit(
-  { count = true, className, children, ...rest },
+  { count = true, static: isStatic = false, className, children, ...rest },
   ref,
 ) {
   const ctx = useGuide('GuideSubmit')
@@ -31,6 +33,7 @@ export const GuideSubmit = forwardRef<HTMLButtonElement, GuideSubmitProps>(funct
       type="submit"
       className={className ? `guidelight-submit ${className}` : 'guidelight-submit'}
       data-done={ctx.done || undefined}
+      data-static={isStatic || undefined}
     >
       <span className="guidelight-fill" aria-hidden="true" style={{ transform: `scaleX(${ratio})` }} />
       <span className="guidelight-label">{children}</span>
