@@ -1,0 +1,401 @@
+/* Guide light. The spark is the form's answer to "why didn't Submit work".
+   Values: card 20px radius, 4px inset body (16px); inputs 10px radius;
+   button 12px; rail at x 15px; press 0.96; ease-out cubic-bezier(0.23, 1,
+   0.32, 1); hairlines rgba(255, 255, 255, 0.07). */
+
+.gl {
+  --gl-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --gl-ok: oklch(0.8 0.12 200);
+  --gl-warn: oklch(0.82 0.15 70);
+  --gl-x: 15px;
+  max-width: 440px;
+  margin: 0 auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gl-card {
+  border-radius: 20px;
+  padding: 4px;
+  background: linear-gradient(180deg, #171717, #111111);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 12px 32px -8px rgba(0, 0, 0, 0.6);
+}
+
+.gl-head {
+  padding: 16px 16px 12px;
+}
+
+.gl-eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.gl-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+/* Inner surface: 16 = 20 - 4. */
+.gl-body {
+  position: relative;
+  border-radius: 16px;
+  padding: 16px 16px 16px 36px;
+  background: rgba(255, 255, 255, 0.015);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* Rail, nodes, trail and spark */
+.gl-rail {
+  position: absolute;
+  left: calc(var(--gl-x) - 0.5px);
+  width: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.1));
+  pointer-events: none;
+}
+
+.gl-node {
+  position: absolute;
+  left: var(--gl-x);
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: #1c1c1c;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+  transition-property: background-color, box-shadow, scale;
+  transition-duration: 300ms;
+  transition-timing-function: var(--gl-ease);
+}
+
+.gl-node[data-optional] {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  background: transparent;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.gl-node-submit {
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+}
+
+.gl-node[data-state='bad'] {
+  background: oklch(0.5 0.1 70);
+  box-shadow: 0 0 0 1px oklch(0.82 0.15 70 / 0.5);
+}
+
+.gl-node[data-state='target'] {
+  background: var(--gl-warn);
+  box-shadow:
+    0 0 0 3px oklch(0.82 0.15 70 / 0.18),
+    0 0 12px 2px oklch(0.82 0.15 70 / 0.55);
+  scale: 1.3;
+}
+
+.gl-node[data-state='ok'] {
+  background: var(--gl-ok);
+  box-shadow:
+    0 0 0 3px oklch(0.8 0.12 200 / 0.14),
+    0 0 10px 1px oklch(0.8 0.12 200 / 0.4);
+}
+
+.gl-trail {
+  position: absolute;
+  left: calc(var(--gl-x) - 1px);
+  width: 2px;
+  opacity: 0;
+  border-radius: 1px;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--gl-c, var(--gl-warn)), transparent);
+  filter: drop-shadow(0 0 4px var(--gl-c, var(--gl-warn)));
+}
+
+.gl-trail[data-tone='ok'] {
+  --gl-c: var(--gl-ok);
+  background: linear-gradient(0deg, var(--gl-ok), transparent);
+}
+
+.gl-trail[data-tone='warn'] {
+  --gl-c: var(--gl-warn);
+  background: linear-gradient(180deg, var(--gl-warn), oklch(0.82 0.15 70 / 0));
+}
+
+.gl-spark {
+  position: absolute;
+  top: 0;
+  left: var(--gl-x);
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  background: #fff;
+  --gl-c: var(--gl-warn);
+  box-shadow:
+    0 0 0 2px oklch(1 0 0 / 0.5),
+    0 0 10px 3px var(--gl-c),
+    0 0 28px 8px oklch(0.82 0.15 70 / 0.35);
+  will-change: transform;
+}
+
+.gl-spark[data-tone='ok'] {
+  --gl-c: var(--gl-ok);
+  box-shadow:
+    0 0 0 2px oklch(1 0 0 / 0.5),
+    0 0 10px 3px var(--gl-c),
+    0 0 28px 8px oklch(0.8 0.12 200 / 0.35);
+}
+
+/* Fields */
+.gl-field + .gl-field {
+  margin-top: 6px;
+}
+
+.gl-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.gl-input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.25);
+  color: rgba(255, 255, 255, 0.94);
+  font: inherit;
+  font-size: 16px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition-property: border-color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+  appearance: none;
+}
+
+select.gl-input {
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.5) 50%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.5) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 19px,
+    calc(100% - 13px) 19px;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.gl-input::placeholder {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.gl-input:focus-visible {
+  outline: none;
+  border-color: oklch(0.8 0.12 200 / 0.7);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.4),
+    0 0 0 3px oklch(0.8 0.12 200 / 0.2);
+}
+
+.gl-field[data-bad] .gl-input {
+  border-color: oklch(0.82 0.15 70 / 0.35);
+}
+
+/* The light lands: the target field's border catches it and glows. */
+.gl-field[data-target] .gl-input,
+.gl-field[data-target] .gl-check {
+  border-color: oklch(0.82 0.15 70 / 0.85);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.4),
+    0 0 0 3px oklch(0.82 0.15 70 / 0.16),
+    0 0 18px -2px oklch(0.82 0.15 70 / 0.45);
+}
+
+.gl-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition-property: border-color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
+.gl-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: oklch(0.8 0.12 200);
+}
+
+.gl-err-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 250ms var(--gl-ease);
+}
+
+.gl-field[data-bad] .gl-err-wrap {
+  grid-template-rows: 1fr;
+}
+
+.gl-err {
+  overflow: hidden;
+  margin: 0;
+  padding-top: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: oklch(0.86 0.1 70);
+  transition: padding-top 250ms var(--gl-ease);
+}
+
+.gl-field[data-bad] .gl-err {
+  padding-top: 6px;
+}
+
+/* Submit */
+.gl-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.gl-submit {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 14px 0 16px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: linear-gradient(180deg, #f4f4f4, #dcdcdc);
+  color: #111;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 550;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 6px 16px -6px rgba(0, 0, 0, 0.6);
+  transition-property: scale, background-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+  touch-action: manipulation;
+}
+
+.gl-submit:active {
+  scale: 0.96;
+}
+
+.gl-submit:focus-visible {
+  outline: 2px solid oklch(0.8 0.12 200);
+  outline-offset: 2px;
+}
+
+/* The bottom edge fills with each required field that passes. */
+.gl-submit-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  transform-origin: left;
+  background: oklch(0.6 0.12 200);
+  transition: scale 400ms var(--gl-ease);
+}
+
+.gl-submit-label,
+.gl-submit-count {
+  position: relative;
+}
+
+.gl-submit-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.07);
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.gl-submit[data-done] {
+  background: linear-gradient(180deg, oklch(0.86 0.1 200), oklch(0.76 0.12 200));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 0 1px oklch(0.8 0.12 200 / 0.4),
+    0 0 24px -4px oklch(0.8 0.12 200 / 0.6);
+}
+
+.gl-reset {
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.85);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: scale 150ms ease-out;
+}
+
+.gl-reset:active {
+  scale: 0.96;
+}
+
+.gl-readout {
+  margin: 12px 0 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.gl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gl-node,
+  .gl-err-wrap,
+  .gl-err,
+  .gl-submit-fill {
+    transition-property: background-color, box-shadow, opacity;
+  }
+  .gl-node[data-state='target'] {
+    scale: 1;
+  }
+}
