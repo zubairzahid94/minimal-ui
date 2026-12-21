@@ -1,0 +1,322 @@
+/* guide-light page: the card chrome and the app's own inputs around the
+ * forms. The rail, nodes, spark, halo and messages ship inside the package.
+ * Concentric radii: card 21 = form 16 + 4px padding + 1px transparent border
+ * (kept so cards keep an edge in forced colours). Inputs 10px, buttons 12px. */
+
+.glp-demo {
+  max-width: 440px;
+  margin-bottom: 56px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glp-card {
+  border: 1px solid transparent;
+  border-radius: 21px;
+  padding: 4px;
+  background: linear-gradient(180deg, #171717, #111111);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 12px 32px -8px rgba(0, 0, 0, 0.6);
+}
+
+.glp-head {
+  padding: 16px 16px 12px;
+}
+
+.glp-eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.glp-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+/* The form is the inner surface. Its start padding is the package's gutter. */
+.glp-form {
+  display: grid;
+  gap: 14px;
+  padding-block: 16px;
+  padding-inline-end: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.015);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.glp-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.glp-input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.25);
+  color: rgba(255, 255, 255, 0.94);
+  font: inherit;
+  font-size: 16px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition-property: border-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+  appearance: none;
+}
+
+select.glp-input {
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.55) 50%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 19px,
+    calc(100% - 13px) 19px;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.glp-input::placeholder {
+  color: rgba(255, 255, 255, 0.32);
+}
+
+.glp-input:focus-visible {
+  outline: none;
+  border-color: oklch(0.8 0.12 200 / 0.75);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.4),
+    0 0 0 3px oklch(0.8 0.12 200 / 0.22);
+}
+
+.glp-input[aria-invalid='true'] {
+  border-color: oklch(0.82 0.15 70 / 0.45);
+}
+
+.glp-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.86);
+  cursor: pointer;
+}
+
+.glp-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: oklch(0.8 0.12 200);
+}
+
+.glp-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.glp-submit {
+  flex: 1;
+}
+
+.glp-reset {
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.86);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: scale 150ms ease-out;
+}
+
+.glp-reset:active {
+  scale: 0.96;
+}
+
+.glp-hint {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.glp-note {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.glp-note code {
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* In context: a light checkout card. 21 = 16 + 4 + 1. */
+.glp-light {
+  max-width: 440px;
+  margin-bottom: 56px;
+  border: 1px solid transparent;
+  border-radius: 21px;
+  padding: 4px 4px 8px;
+  background: #fafafa;
+  color: #111;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 12px 32px -8px rgba(0, 0, 0, 0.5);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glp-light-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 8px;
+}
+
+.glp-light-head b {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.glp-light-head span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.glp-light-form {
+  display: grid;
+  gap: 12px;
+  padding-block: 8px 12px;
+  padding-inline-end: 12px;
+}
+
+.glp-light-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: rgba(0, 0, 0, 0.62);
+}
+
+.glp-light-input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-size: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.glp-light-input:focus-visible {
+  outline: none;
+  border-color: oklch(0.6 0.13 155);
+  box-shadow: 0 0 0 3px oklch(0.6 0.13 155 / 0.2);
+}
+
+.glp-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.glp-light-submit {
+  width: 100%;
+}
+
+/* Playground preview */
+.glp-play {
+  max-width: 440px;
+  margin: 12px 0 20px;
+  padding: 20px 20px 20px 4px;
+  border-radius: 16px;
+  background: #121212;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glp-play.is-light {
+  background: #fafafa;
+  color: #111;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.glp-play-form {
+  display: grid;
+  gap: 12px;
+}
+
+.glp-play-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.glp-play-input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.25);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+
+.glp-play.is-light .glp-play-input {
+  border-color: rgba(0, 0, 0, 0.16);
+  background: #fff;
+}
+
+.glp-play-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.glp-play-check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glp-input,
+  .glp-reset {
+    transition: none;
+  }
+}
