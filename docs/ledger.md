@@ -8,6 +8,7 @@ proposal round ends or a component ships.
 
 | Package | Version at ship | Date | Why it was a real gap |
 |---|---|---|---|
+| [`copy-light`](../packages/copy-light) | 0.1.0 | 2026-12-21 | Every product hands people values to paste (API keys, invite links, install commands), yet kit copy buttons only morph an icon; none shows the extent of what went to the clipboard, so people paste into a scratch field to check. |
 | [`sync-switch`](../packages/sync-switch) | 0.1.0 | 2026-12-16 | Every settings toggle writes to a server, yet kit switches have no pending or failed state and useOptimistic has no UI; nothing shows a control's own round trip or its rollback. |
 | [`limit-glow`](../packages/limit-glow) | 0.1.0 | 2026-12-08 | Every limited field (posts, prompts, SMS, meta descriptions) needs a length cue; kits add a separate counter, none makes the field's own border the meter or moves the overflowing text out of the field. |
 | [`@zubairzahid94/run-rail`](../packages/run-rail) | 0.1.0 | 2026-12-08 | Multi-step runs (agents, deploys, imports) are everywhere, yet Libraries.dev covers only single waiting states and the kits ship plain step lists; nothing shows progress as light moving between steps. |
@@ -30,6 +31,7 @@ addresses the reason.
 | Secret glass: secret field under frosted glass that wipes clear from the tap point and regrows as the auto-hide countdown | 2026-W50-2 | 2026-12-08 | not picked (the owner picked Run rail and Limit glow from this round) |
 | Afterglow: changed values in a live table flash white-hot and cool like phosphor, so brightness reads as age | 2026-W51 | 2026-12-16 | not picked (the owner picked Sync switch) |
 | Change light: edited fields light their gutter and send a spark into a Save button with one socket per field | 2026-W51 | 2026-12-16 | not picked (the owner picked Sync switch) |
+| Sync slider: settings slider whose lit track is the saved value, light pours toward the thumb while saving and drains back when the server refuses | 2026-W52 | 2026-12-21 | not picked (the owner picked Guide light and Copy light; first replied "1 and 2", then corrected it to "1 and 3") |
 
 ## Saturated patterns to avoid
 
@@ -55,6 +57,14 @@ gap analysis in
   Found in 2026-W50-2.
 - Floating "unsaved changes" save bars with Save and Reset (21st.dev,
   several). Found in 2026-W51.
+- Pull-to-refresh with an elastic ring or drawn indicator (several on
+  21st.dev: Pull refresh, Pull To Refresh, Hand Pull Refresh). Found in
+  2026-W52.
+- Undo toasts with a draining countdown, including rows that collapse into
+  the toast (21st.dev Held Undo Toast, Undo Pill, Undoable Action). Found in
+  2026-W52.
+- Find-in-text search highlighting (shadcn.io Search Highlight Text, Plate
+  Find). Found in 2026-W52.
 
 Add a pattern here when a proposal round's web search finds it already
 covered by a free kit.
