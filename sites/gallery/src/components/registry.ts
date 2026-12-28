@@ -14,6 +14,12 @@ export interface ComponentEntry {
 // Newest first. build-component appends an entry here for every shipped package.
 export const COMPONENTS: ComponentEntry[] = [
   {
+    slug: 'filter-light',
+    name: 'Filter light',
+    description: 'Filter chips that hold the rows they hide. Hidden rows fly into the chip as light and fly back out when it is switched off.',
+    load: () => import('./filter-light'),
+  },
+  {
     slug: 'copy-light',
     name: 'Copy light',
     description: 'A copy button that shows exactly what it copied. A beam reads the value, hidden tail and masked middle included.',
