@@ -15,6 +15,7 @@
     "filter-light": "*",
     "hold-to-confirm": "*",
     "limit-glow": "*",
+    "reach-light": "*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "sync-switch": "*"
