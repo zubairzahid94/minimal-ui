@@ -32,6 +32,8 @@ addresses the reason.
 | Afterglow: changed values in a live table flash white-hot and cool like phosphor, so brightness reads as age | 2026-W51 | 2026-12-16 | not picked (the owner picked Sync switch) |
 | Change light: edited fields light their gutter and send a spark into a Save button with one socket per field | 2026-W51 | 2026-12-16 | not picked (the owner picked Sync switch) |
 | Sync slider: settings slider whose lit track is the saved value, light pours toward the thumb while saving and drains back when the server refuses | 2026-W52 | 2026-12-21 | not picked (the owner picked Guide light and Copy light; first replied "1 and 2", then corrected it to "1 and 3") |
+| Paste light: text field that shows what it cleaned out of a paste (spaces, zero-width characters, curly quotes, overflow) as labelled amber chips that fall away, with Undo | 2026-W53 | 2026-12-28 | not picked (the owner picked Reach light and Filter light: "PUSH 1 AND 3") |
+| Feed light: master switch whose lit wire shows which child switches follow it, with overridden children on a broken stub and required ones fed separately | 2026-W53 | 2026-12-28 | not picked (the owner picked Reach light and Filter light: "PUSH 1 AND 3") |
 
 ## Saturated patterns to avoid
 

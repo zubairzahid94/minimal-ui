@@ -47,6 +47,17 @@ not stack contradictions.
   "1 and 3", so it was close. Check: does the light answer a question the
   user would otherwise have to verify by hand, and does the demo prove it
   with no fake backend?
+- **Light that travels between a control and the rows it acts on.**
+  Picked in 2026-W53: Reach light (a bulk Delete lights every selected row
+  it will hit, including rows scrolled out of view, before it deletes) and
+  Filter light (rows a filter chip hides fly into the chip and back out).
+  Passed over: Paste light (a single field cleaning its own paste) and Feed
+  light (a master switch wiring its children). Both picks act on a list
+  and answer "what exactly did this control touch, including what I cannot
+  see"; both passes kept the light inside one control or one settings
+  group. The reply was "PUSH 1 AND 3", the third round in a row where the
+  owner took two. Check: does the light connect a control to the many
+  items it affects, and does it reveal items out of view or removed?
 - **The owner tests on a phone.** Every prototype works by touch, at 390px,
   with no horizontal scroll.
 
