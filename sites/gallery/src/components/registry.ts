@@ -14,6 +14,12 @@ export interface ComponentEntry {
 // Newest first. build-component appends an entry here for every shipped package.
 export const COMPONENTS: ComponentEntry[] = [
   {
+    slug: 'reach-light',
+    name: 'Reach light',
+    description: 'A bulk action that shows what it will hit. The first press lights every selected row, the ones out of view included.',
+    load: () => import('./reach-light'),
+  },
+  {
     slug: 'copy-light',
     name: 'Copy light',
     description: 'A copy button that shows exactly what it copied. A beam reads the value, hidden tail and masked middle included.',

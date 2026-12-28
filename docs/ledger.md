@@ -8,6 +8,7 @@ proposal round ends or a component ships.
 
 | Package | Version at ship | Date | Why it was a real gap |
 |---|---|---|---|
+| [`reach-light`](../packages/reach-light) | 0.1.0 | 2026-12-28 | Every list with a selection has bulk actions (archive, delete, remove members), yet kit data tables only show a selected count; none shows which rows the action will hit across the scroll, so people scroll up and down to check before they press. |
 | [`copy-light`](../packages/copy-light) | 0.1.0 | 2026-12-21 | Every product hands people values to paste (API keys, invite links, install commands), yet kit copy buttons only morph an icon; none shows the extent of what went to the clipboard, so people paste into a scratch field to check. |
 | [`sync-switch`](../packages/sync-switch) | 0.1.0 | 2026-12-16 | Every settings toggle writes to a server, yet kit switches have no pending or failed state and useOptimistic has no UI; nothing shows a control's own round trip or its rollback. |
 | [`limit-glow`](../packages/limit-glow) | 0.1.0 | 2026-12-08 | Every limited field (posts, prompts, SMS, meta descriptions) needs a length cue; kits add a separate counter, none makes the field's own border the meter or moves the overflowing text out of the field. |
@@ -32,6 +33,8 @@ addresses the reason.
 | Afterglow: changed values in a live table flash white-hot and cool like phosphor, so brightness reads as age | 2026-W51 | 2026-12-16 | not picked (the owner picked Sync switch) |
 | Change light: edited fields light their gutter and send a spark into a Save button with one socket per field | 2026-W51 | 2026-12-16 | not picked (the owner picked Sync switch) |
 | Sync slider: settings slider whose lit track is the saved value, light pours toward the thumb while saving and drains back when the server refuses | 2026-W52 | 2026-12-21 | not picked (the owner picked Guide light and Copy light; first replied "1 and 2", then corrected it to "1 and 3") |
+| Paste light: text field that shows what it cleaned out of a paste (spaces, zero-width characters, curly quotes, overflow) as labelled amber chips that fall away, with Undo | 2026-W53 | 2026-12-28 | not picked (the owner picked Reach light and Filter light: "PUSH 1 AND 3") |
+| Feed light: master switch whose lit wire shows which child switches follow it, with overridden children on a broken stub and required ones fed separately | 2026-W53 | 2026-12-28 | not picked (the owner picked Reach light and Filter light: "PUSH 1 AND 3") |
 
 ## Saturated patterns to avoid
 
