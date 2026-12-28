@@ -1,0 +1,259 @@
+/* Filter light. Values: card 20px around a 4px inset list (16px); chips
+   36px pills (44px hit through padding of the group); beads 8px with a
+   two-layer glow; row fold 380ms, return 620ms, 45ms apart; press 0.96. */
+
+.fl {
+  --fl-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --fl-light: oklch(0.82 0.11 250);
+  --fl-glow: oklch(0.7 0.15 250 / 0.55);
+  position: relative;
+  max-width: 440px;
+  margin: 0 auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fl-card {
+  border-radius: 20px;
+  padding: 4px;
+  background: linear-gradient(180deg, #171717, #111111);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 12px 32px -8px rgba(0, 0, 0, 0.6);
+}
+
+.fl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 16px 16px 12px;
+}
+
+.fl-eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.fl-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.fl-readout {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.fl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+
+.fl-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 6px 0 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition-property: scale, background-color, color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) {
+  .fl-chip:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+}
+
+.fl-chip:active {
+  scale: 0.96;
+}
+
+.fl-chip:focus-visible {
+  outline: 2px solid var(--fl-light);
+  outline-offset: 2px;
+}
+
+.fl-chip[data-on] {
+  color: rgba(255, 255, 255, 0.95);
+  background: oklch(0.32 0.06 250 / 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px oklch(0.8 0.12 250 / 0.5);
+}
+
+.fl-chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transition-property: background-color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
+.fl-chip[data-on] .fl-chip-dot {
+  background: var(--fl-light);
+  box-shadow: 0 0 8px 1px var(--fl-glow);
+}
+
+/* The count is the chip's pocket: lit while it holds rows. */
+.fl-chip-n {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.5);
+  transition-property: background-color, color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+}
+
+.fl-chip[data-on] .fl-chip-n {
+  background: oklch(0.82 0.11 250 / 0.2);
+  color: oklch(0.95 0.05 250);
+  box-shadow:
+    inset 0 0 0 1px oklch(0.82 0.11 250 / 0.5),
+    0 0 12px oklch(0.7 0.15 250 / 0.4);
+}
+
+.fl-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.fl-row {
+  overflow: hidden;
+  transform-origin: center;
+}
+
+.fl-row-in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 12px;
+}
+
+.fl-row + .fl-row .fl-row-in {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.fl-state {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px oklch(0.8 0.12 150);
+}
+
+.fl-state[data-resolved] {
+  box-shadow: none;
+  background: oklch(0.65 0.1 290);
+}
+
+.fl-key {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.fl-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fl-tag {
+  flex: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.fl-empty {
+  padding: 40px 0;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* A bead: a hot core in a soft bloom. Positioned by its animation. */
+.fl-bead {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  z-index: 5;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: oklch(0.97 0.04 250);
+  box-shadow:
+    0 0 6px 2px oklch(0.82 0.11 250 / 0.9),
+    0 0 18px 6px oklch(0.7 0.15 250 / 0.45);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.fl-hint {
+  margin: 12px 0 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.fl-sr,
+.fl-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
